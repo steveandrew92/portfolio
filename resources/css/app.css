@@ -423,7 +423,7 @@ a { color: inherit; }
     .doc__toc { position: static; }
     .sec-head__meta { padding-bottom: 0; }
     .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; padding-block: 56px 32px; }
-    .facts > div:first-child { grid-column: 1 / -1; }
+    .facts > div:nth-child(-n+2) { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
