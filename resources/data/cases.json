@@ -1,0 +1,88 @@
+{
+    "items": [
+        {
+            "slug": "blizanac",
+            "title": "Blizanac",
+            "year": "2024",
+            "role": "Software Developer · System Analyst",
+            "summary": "Storefront and admin: catalog, orders, ops in one place.",
+            "stack": [
+                "Web app",
+                "Admin",
+                "Storefront"
+            ],
+            "link": "https://blizanac.id",
+            "cover": "/images/projects/blizanac-store-1.webp",
+            "metrics": [
+                {
+                    "value": "1",
+                    "label": "Storefront"
+                },
+                {
+                    "value": "1",
+                    "label": "Admin"
+                },
+                {
+                    "value": "1",
+                    "label": "Catalog → order flow"
+                }
+            ]
+        },
+        {
+            "slug": "everglow",
+            "title": "Everglow",
+            "year": "2024 · 2025",
+            "role": "Software Developer · Digital Editor",
+            "summary": "RSVP through attendance. Hosts and guests on one flow.",
+            "stack": [
+                "RSVP",
+                "Event site",
+                "Guest flow"
+            ],
+            "link": "https://everglow-official.my.id",
+            "cover": "/images/projects/everglow-rsvp-1.webp",
+            "metrics": [
+                {
+                    "value": "35+",
+                    "label": "Events in system"
+                },
+                {
+                    "value": "7,000+",
+                    "label": "Guests (est.)"
+                },
+                {
+                    "value": "1",
+                    "label": "Invite → attend flow"
+                }
+            ]
+        },
+        {
+            "slug": "testimo",
+            "title": "Testimo",
+            "year": "2024",
+            "role": "Digital Editor · Software Developer",
+            "summary": "Digital guidebook. Clear hierarchy, easy to scan.",
+            "stack": [
+                "Guidebook",
+                "Editorial",
+                "Web"
+            ],
+            "link": "https://testimoweddingplanner.com/mahia_resort/",
+            "cover": "/images/projects/testimo-mahia-1.webp",
+            "metrics": [
+                {
+                    "value": "2+",
+                    "label": "Live guidebooks"
+                },
+                {
+                    "value": "ID/EN",
+                    "label": "Languages"
+                },
+                {
+                    "value": "1",
+                    "label": "Guest link"
+                }
+            ]
+        }
+    ]
+}

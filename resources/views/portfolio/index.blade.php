@@ -91,6 +91,48 @@
             <ol class="case-list">
                 @foreach($cases['items'] as $case)
                     <li class="case-row" data-reveal>
+                        <div class="case-row__info">
+                            <p class="case-row__meta"><span>{{ $case['year'] }}</span><span>{{ $case['role'] }}</span></p>
+                            <h3 class="disp case-row__title">
+                                @if(!empty($case['link']))
+                                    <a href="{{ $case['link'] }}" target="_blank" rel="noopener">{{ $case['title'] }} <span aria-hidden="true">↗</span></a>
+                                @else
+                                    {{ $case['title'] }}
+                                @endif
+                            </h3>
+                            <p class="case-row__summary">{{ $case['summary'] }}</p>
+                            @if(!empty($case['metrics']))
+                                <dl class="case-row__metrics">
+                                    @foreach($case['metrics'] as $metric)
+                                        <div><dt>{{ $metric['label'] }}</dt><dd class="disp">{{ $metric['value'] }}</dd></div>
+                                    @endforeach
+                                </dl>
+                            @endif
+                            <ul class="tags">
+                                @foreach($case['stack'] as $tech)
+                                    <li>{{ $tech }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        @if(!empty($case['cover']))
+                            <a class="case-row__shot" href="{{ $case['link'] ?? '#' }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                                <img src="{{ $case['cover'] }}" alt="" width="960" height="600" loading="lazy" decoding="async">
+                            </a>
+                        @endif
+                    </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section" id="cases" aria-labelledby="cases-title">
+        <div class="wrap">
+            <header class="sec-head">
+                <p class="eyebrow">{{ $cases['eyebrow'] }}</p>
+                <h2 class="disp sec-head__title" id="cases-title" data-reveal>{{ $cases['title'] }}<sup class="sec-head__count">({{ str_pad((string) count($cases['items']), 2, '0', STR_PAD_LEFT) }})</sup></h2>
+            </header>
+            <ol class="case-list">
+                @foreach($cases['items'] as $case)
+                    <li class="case-row" data-reveal>
                         <span class="case-row__year">{{ $case['year'] }}</span>
                         <h3 class="disp case-row__title">
                             @if(!empty($case['link']))

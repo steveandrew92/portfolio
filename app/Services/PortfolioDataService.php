@@ -31,6 +31,12 @@ class PortfolioDataService
                 throw new RuntimeException('portfolio.json tidak valid (JSON error).');
             }
 
+            // Case studies live in the repo (resources/data/cases.json), same as on steventandrean.dev.
+            $cases = json_decode((string) @file_get_contents(resource_path('data/cases.json')), true);
+            if (is_array($cases['items'] ?? null) && $cases['items'] !== []) {
+                $data['cases']['items'] = $cases['items'];
+            }
+
             return $data;
         });
     }

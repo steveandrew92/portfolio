@@ -11,6 +11,8 @@ const ALL = [
     'everglow-rsvp-2.webp',
     'everglow-rsvp-3.webp',
     'testimo-guidebook-1.webp',
+    'testimo-mahia-1.webp',
+    'testimo-mahia-2.webp',
 ];
 const POOLS = {
     software_developer: ALL,
