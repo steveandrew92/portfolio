@@ -50,6 +50,16 @@ const NOT_SURE = {
     ],
 };
 
+const svg = (d) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICONS = {
+    spark: svg('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>'),
+    grid: svg('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'),
+    tag: svg('<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/>'),
+    steps: svg('<path d="M4 6h10M4 12h16M4 18h7"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="18" r="2"/>'),
+    user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+    chat: svg('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/>'),
+};
+
 export function initAskChat() {
     const panel = document.querySelector('[data-ask]');
     const fab = document.querySelector('[data-ask-open]');
@@ -152,7 +162,7 @@ export function initAskChat() {
                 const ic = document.createElement('span');
                 ic.className = 'ask__opt-icon';
                 ic.setAttribute('aria-hidden', 'true');
-                ic.textContent = opt.icon;
+                ic.innerHTML = ICONS[opt.icon] || '';
                 el.append(ic);
             }
             const txt = document.createElement('span');
@@ -230,12 +240,12 @@ export function initAskChat() {
 
     function mainOptions() {
         return [
-            { label: 'Start a project', hint: 'Scope it in a minute', icon: '✦', run: projectStart, primary: true },
-            { label: 'Show me your work', hint: 'Recent cases', icon: '◫', run: work },
-            { label: 'What does it cost?', hint: 'Prices & payment', icon: 'Rp', run: pricing },
-            { label: 'How do you work?', hint: 'Four simple steps', icon: '↻', run: process },
-            { label: 'Who is Stevent?', hint: 'A quick intro', icon: '☺', run: about },
-            { label: 'Talk to Stevent', hint: 'WhatsApp or email', icon: '✉', run: human },
+            { label: 'Start a project', hint: 'Scope it in a minute', icon: 'spark', run: projectStart, primary: true },
+            { label: 'Show me your work', hint: 'Recent cases', icon: 'grid', run: work },
+            { label: 'What does it cost?', hint: 'Prices & payment', icon: 'tag', run: pricing },
+            { label: 'How do you work?', hint: 'Four simple steps', icon: 'steps', run: process },
+            { label: 'Who is Stevent?', hint: 'A quick intro', icon: 'user', run: about },
+            { label: 'Talk to Stevent', hint: 'WhatsApp or email', icon: 'chat', run: human },
         ];
     }
 
