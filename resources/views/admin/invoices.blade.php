@@ -12,6 +12,7 @@
         <div>
             <p class="eyebrow">Admin</p>
             <h1 class="disp admin__title" id="admin-title">Invoices</h1>
+            @include('admin.tabs', ['current' => 'invoices'])
         </div>
         <form method="POST" action="{{ route('admin.logout') }}">
             @csrf
@@ -67,7 +68,7 @@
                             <td><a href="{{ route('invoice.show', $invoice['code']) }}" target="_blank" rel="noopener">{{ $invoice['number'] }}</a><br><small>{{ \Illuminate\Support\Carbon::parse($invoice['created_at'])->timezone('Asia/Jakarta')->format('j M Y') }}</small></td>
                             <td>{{ $invoice['client_name'] }}<br><small>{{ $invoice['client_email'] }}</small></td>
                             <td>{{ $invoice['description'] }}</td>
-                            <td>{{ $rp($invoice['amount']) }}</td>
+                            <td>{{ $rp($invoice['amount']) }}@if(!empty($invoice['voucher']))<br><small>Voucher {{ $invoice['voucher'] }} covered {{ $rp($invoice['voucher_applied'] ?? 0) }}</small>@endif</td>
                             <td><span class="badge badge--{{ $invoice['status'] }}">{{ $labels[$invoice['status']] ?? $invoice['status'] }}</span></td>
                             <td class="admin__actions">
                                 @if($invoice['status'] === 'unpaid')

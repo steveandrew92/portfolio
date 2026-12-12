@@ -65,7 +65,7 @@
                 <p class="eyebrow">{{ $services['eyebrow'] }}</p>
                 <h2 class="disp sec-head__title" id="services-title" data-reveal>{{ $services['title'] }}<sup class="sec-head__count">({{ str_pad((string) count($services['items']), 2, '0', STR_PAD_LEFT) }})</sup></h2>
                 <div class="sec-head__meta">
-                    <p>Pick a starting point. Book now and the starting fee is your deposit, or get a quote first. The final price follows the scope, in writing before any work starts.</p>
+                    <p>Pick a starting point and get a quote. The final price follows the scope, in writing before anything is paid. You then pay by invoice.</p>
                 </div>
             </header>
             <ol class="svc-list">
@@ -76,12 +76,15 @@
                         <p class="svc-row__text">{{ $item['summary'] }}</p>
                         <span class="svc-row__price">From {{ $rp($item['price']) }}</span>
                         <span class="svc-row__ctas">
-                            <a href="{{ route('checkout', ['service' => $item['slug']]) }}" class="svc-row__book" aria-label="Book {{ $item['name'] }} and pay the starting fee">Book now</a>
                             <a href="{{ route('start', ['service' => $item['slug']]) }}" class="pill pill--ghost svc-row__cta" aria-label="Get a quote for {{ $item['name'] }}">Get a quote →</a>
                         </span>
                     </li>
                 @endforeach
             </ol>
+            <div class="svc-vouchers" id="vouchers" data-reveal>
+                <p><strong>Planning a project for later?</strong> Buy a service voucher now and pay less: worth Rp 1.000.000 for Rp 950.000, Rp 5.000.000 for Rp 4.850.000, or Rp 10.000.000 for Rp 9.700.000.</p>
+                <a href="{{ route('vouchers') }}" class="pill pill--ghost">See vouchers →</a>
+            </div>
         </div>
     </section>
 
@@ -125,6 +128,10 @@
                     </li>
                 @endforeach
             </ol>
+            <div class="svc-vouchers" id="vouchers" data-reveal>
+                <p><strong>Planning a project for later?</strong> Buy a service voucher now and pay less: worth Rp 1.000.000 for Rp 950.000, Rp 5.000.000 for Rp 4.850.000, or Rp 10.000.000 for Rp 9.700.000.</p>
+                <a href="{{ route('vouchers') }}" class="pill pill--ghost">See vouchers →</a>
+            </div>
         </div>
     </section>
 

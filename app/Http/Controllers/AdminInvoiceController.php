@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Services\InvoiceStore;
 use App\Services\PortfolioDataService;
+use App\Services\VoucherStore;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -17,6 +18,7 @@ class AdminInvoiceController extends Controller
     public function __construct(
         private readonly InvoiceStore $invoices,
         private readonly PortfolioDataService $portfolio,
+        private readonly VoucherStore $vouchers,
     ) {}
 
     public function loginForm(Request $request): View|RedirectResponse
@@ -47,6 +49,15 @@ class AdminInvoiceController extends Controller
         $request->session()->put('admin', true);
 
         return redirect()->route('admin.invoices');
+    }
+
+    public function vouchers(): View
+    {
+        return view('admin.vouchers', [
+            'data' => $this->portfolio->all(),
+            'vouchers' => $this->vouchers->all(),
+            'invoices' => collect($this->invoices->all())->keyBy('code')->all(),
+        ]);
     }
 
     public function logout(Request $request): RedirectResponse

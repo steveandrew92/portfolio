@@ -105,7 +105,7 @@ class InvoiceStore
     /**
      * Once paid, an invoice stays paid.
      */
-    public function markPaid(string $code, string $orderId, ?string $reference): void
+    public function markPaid(string $code, string $orderId, ?string $reference, ?string $voucher = null, ?int $voucherApplied = null): void
     {
         $invoice = $this->find($code);
         if ($invoice === null || $invoice['status'] === 'paid') {
@@ -117,6 +117,8 @@ class InvoiceStore
             'paid_at' => now()->toIso8601String(),
             'paid_order' => $orderId,
             'reference' => $reference,
+            'voucher' => $voucher,
+            'voucher_applied' => $voucherApplied,
         ]);
     }
 

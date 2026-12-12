@@ -204,7 +204,7 @@ Setelah edit: commit → push → pull di server → `cache:clear` jika perlu.
 
 ## Bagian E — Pembayaran Duitku
 
-Checkout ada di `/checkout`. Pembeli diarahkan ke halaman bayar Duitku (POP), lalu kembali ke `/payment/return`. Duitku mengirim hasil bayar ke `/payment/duitku/callback`. Pesanan disimpan sebagai file JSON di `storage/app/private/orders/` (tanpa database).
+Pembayaran publik ada di `/vouchers` (beli voucher jasa) dan di link tagihan `/pay/...`. `/checkout` lama sekarang diarahkan ke `/vouchers`. Pembeli diarahkan ke halaman bayar Duitku (POP), lalu kembali ke `/payment/return`. Duitku mengirim hasil bayar ke `/payment/duitku/callback`. Pesanan disimpan sebagai file JSON di `storage/app/private/orders/` (tanpa database).
 
 1. Di server, tambahkan ke `.env` (jangan di-commit):
 
@@ -216,7 +216,7 @@ DUITKU_SANDBOX=true
 
 2. Jalankan `/opt/alt/php84/usr/bin/php artisan config:cache` lagi setelah mengubah `.env`.
 3. Di dashboard Duitku (proyek sandbox), isi URL website `https://steventandrean.id` dan callback URL `https://steventandrean.id/payment/duitku/callback`.
-4. Coba bayar di `/checkout` dengan metode pembayaran sandbox.
+4. Coba beli voucher di `/vouchers` dengan metode pembayaran sandbox.
 5. Setelah akun disetujui: ganti ke kode merchant dan API key produksi, set `DUITKU_SANDBOX=false`, lalu `config:cache`.
 
 Pastikan folder `storage/app/private` bisa ditulis oleh PHP.
@@ -235,6 +235,13 @@ ADMIN_PASSWORD=password-panjang-anda
 5. Klien membuka link `https://steventandrean.id/pay/...`, menekan **Pay**, lalu membayar lewat Duitku. Status berubah jadi **Paid** setelah Duitku mengirim callback.
 
 Tagihan disimpan sebagai file JSON di `storage/app/private/invoices/`. Tanpa `ADMIN_PASSWORD`, halaman admin tidak bisa dibuka (404).
+
+### E3. Voucher jasa (`/vouchers`)
+
+- Pilihan, harga, dan masa tunggu voucher diatur di `config/vouchers.php` (lalu `config:cache`). Teks di Terms (`app/Support/LegalPages.php`) dan beranda ikut diubah kalau angkanya berubah.
+- Setelah Duitku mengonfirmasi pembayaran, kode voucher (`SA-XXXX-XXXX-XXXX`) tampil di halaman hasil bayar, hanya di browser pembeli. Semua voucher terjual terlihat di `/admin/vouchers`.
+- Klien memasukkan kode di halaman tagihan `/pay/...`. Satu voucher per pembayaran. Kalau nilai voucher lebih besar dari tagihan, sisanya hangus dan klien harus mencentang konfirmasinya dulu.
+- Voucher disimpan sebagai file JSON di `storage/app/private/vouchers/`.
 
 ---
 

@@ -3,7 +3,6 @@
 namespace Tests\Feature;
 
 use App\Services\OrderStore;
-use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
@@ -23,84 +22,6 @@ class CheckoutTest extends TestCase
             'duitku.api_key' => self::KEY,
             'duitku.sandbox' => true,
         ]);
-    }
-
-    private function validInput(array $overrides = []): array
-    {
-        return array_merge([
-            'service' => 'company-profile',
-            'business' => 'Coffee shop',
-            'brief' => 'Menu and WhatsApp button',
-            'name' => 'Budi Santoso',
-            'email' => 'budi@example.com',
-            'phone' => '08123456789',
-            'agree' => '1',
-        ], $overrides);
-    }
-
-    public function test_checkout_creates_a_duitku_invoice_and_redirects_to_it(): void
-    {
-        Http::fake([
-            'api-sandbox.duitku.com/*' => Http::response([
-                'merchantCode' => self::MERCHANT,
-                'reference' => 'DS0000024ABCD',
-                'paymentUrl' => 'https://sandbox.duitku.com/topup/v2/TopUpCreditCardPayment.aspx?reference=DS0000024ABCD',
-                'statusCode' => '00',
-                'statusMessage' => 'SUCCESS',
-            ]),
-        ]);
-
-        $response = $this->post('/checkout', $this->validInput());
-
-        $response->assertRedirect('https://sandbox.duitku.com/topup/v2/TopUpCreditCardPayment.aspx?reference=DS0000024ABCD');
-
-        Http::assertSent(function (Request $request) {
-            $timestamp = $request->header('x-duitku-timestamp')[0];
-
-            return $request->url() === 'https://api-sandbox.duitku.com/api/merchant/createInvoice'
-                && $request->header('x-duitku-merchantcode')[0] === self::MERCHANT
-                && $request->header('x-duitku-signature')[0] === hash_hmac('sha256', self::MERCHANT.$timestamp, self::KEY)
-                && $request['paymentAmount'] === 1000000
-                && $request['productDetails'] === 'Company profile'
-                && $request['callbackUrl'] === route('payment.callback')
-                && $request['returnUrl'] === route('payment.return');
-        });
-
-        $files = Storage::disk('local')->files('orders');
-        $this->assertCount(1, $files);
-        $order = json_decode(Storage::disk('local')->get($files[0]), true);
-        $this->assertSame('pending', $order['status']);
-        $this->assertSame(1000000, $order['amount']);
-        $this->assertSame('DS0000024ABCD', $order['reference']);
-    }
-
-    public function test_price_comes_from_the_server_not_the_form(): void
-    {
-        Http::fake(['*' => Http::response(['statusCode' => '00', 'paymentUrl' => 'https://sandbox.duitku.com/pay', 'reference' => 'R1'])]);
-
-        $this->post('/checkout', $this->validInput(['amount' => 1000, 'price' => 1000]));
-
-        Http::assertSent(fn (Request $request) => $request['paymentAmount'] === 1000000);
-    }
-
-    public function test_checkout_requires_terms_and_a_known_service(): void
-    {
-        Http::fake();
-
-        $this->from('/checkout')->post('/checkout', $this->validInput(['agree' => null, 'service' => 'free-stuff']))
-            ->assertRedirect('/checkout')
-            ->assertSessionHasErrors(['agree', 'service']);
-
-        Http::assertNothingSent();
-    }
-
-    public function test_gateway_error_sends_the_customer_back_with_a_message(): void
-    {
-        Http::fake(['*' => Http::response(['Message' => 'Invalid signature'], 401)]);
-
-        $this->from('/checkout')->post('/checkout', $this->validInput())
-            ->assertRedirect('/checkout')
-            ->assertSessionHas('checkout_error');
     }
 
     private function makeOrder(): array

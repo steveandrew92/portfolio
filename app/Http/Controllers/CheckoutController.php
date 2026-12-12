@@ -6,11 +6,10 @@ use App\Services\DuitkuClient;
 use App\Services\InvoiceStore;
 use App\Services\OrderStore;
 use App\Services\PortfolioDataService;
-use Illuminate\Http\RedirectResponse;
+use App\Services\VoucherStore;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Throwable;
 
@@ -21,75 +20,8 @@ class CheckoutController extends Controller
         private readonly OrderStore $orders,
         private readonly DuitkuClient $duitku,
         private readonly InvoiceStore $invoices,
+        private readonly VoucherStore $vouchers,
     ) {}
-
-    public function create(Request $request): View
-    {
-        $data = $this->portfolio->all();
-        $services = $this->services($data);
-        $selected = $request->query('service');
-
-        return view('checkout.create', [
-            'data' => $data,
-            'services' => $services,
-            'selected' => is_string($selected) && isset($services[$selected]) ? $selected : array_key_first($services),
-        ]);
-    }
-
-    public function store(Request $request): RedirectResponse
-    {
-        $services = $this->services($this->portfolio->all());
-
-        $validated = $request->validate([
-            'service' => ['required', 'string', Rule::in(array_keys($services))],
-            'business' => ['nullable', 'string', 'max:200'],
-            'brief' => ['nullable', 'string', 'max:2000'],
-            'name' => ['required', 'string', 'max:100'],
-            'email' => ['required', 'email:rfc', 'max:255'],
-            'phone' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+\-\s()]+$/'],
-            'agree' => ['accepted'],
-        ], [
-            'agree.accepted' => 'Please accept the Terms and Refund policy to continue.',
-        ]);
-
-        $service = $services[$validated['service']];
-
-        $order = [
-            'order_id' => $this->orders->newId(),
-            'service' => $validated['service'],
-            'product' => $service['name'],
-            'amount' => (int) $service['price'],
-            'currency' => 'IDR',
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'] ?? null,
-            'business' => $validated['business'] ?? null,
-            'brief' => $validated['brief'] ?? null,
-            'status' => 'pending',
-            'created_at' => now()->toIso8601String(),
-        ];
-        $this->orders->save($order);
-
-        try {
-            $invoice = $this->duitku->createInvoice(
-                $order,
-                route('payment.callback'),
-                route('payment.return'),
-            );
-        } catch (Throwable $e) {
-            Log::error('Checkout: payment page could not be created', ['order' => $order['order_id'], 'error' => $e->getMessage()]);
-            $this->orders->update($order['order_id'], ['status' => 'error']);
-
-            return back()->withInput()->with('checkout_error', 'Payment is not available right now. Try again in a moment, or reach me on WhatsApp.');
-        }
-
-        $this->orders->update($order['order_id'], [
-            'reference' => $invoice['reference'],
-            'payment_url' => $invoice['payment_url'],
-        ]);
-
-        return redirect()->away($invoice['payment_url']);
-    }
 
     /**
      * Server-to-server notification from Duitku.
@@ -128,7 +60,7 @@ class CheckoutController extends Controller
             ], fn ($value) => $value !== null));
 
             if ($paid) {
-                $this->settleInvoice($order, $data['reference'] ?? null);
+                $this->settle($order, $data['reference'] ?? null);
             }
         }
 
@@ -155,10 +87,18 @@ class CheckoutController extends Controller
             default => 'pending',
         };
 
+        // A bought voucher's code is shown only in the browser that bought it.
+        $voucher = null;
+        if ($order !== null && ! empty($order['voucher_issued'])
+            && in_array($order['order_id'], (array) $request->session()->get('voucher_orders', []), true)) {
+            $voucher = $this->vouchers->find((string) $order['voucher_issued']);
+        }
+
         return view('checkout.result', [
             'data' => $this->portfolio->all(),
             'order' => $order,
             'state' => $state,
+            'voucher' => $voucher,
         ]);
     }
 
@@ -177,7 +117,7 @@ class CheckoutController extends Controller
         }
 
         if ($status['status_code'] === '00' && ($status['amount'] === null || $status['amount'] === (int) $order['amount'])) {
-            $this->settleInvoice($order, $order['reference'] ?? null);
+            $this->settle($order, $order['reference'] ?? null);
 
             return $this->orders->update((string) $order['order_id'], ['status' => 'paid', 'paid_at' => now()->toIso8601String()]) ?? $order;
         }
@@ -190,30 +130,24 @@ class CheckoutController extends Controller
     }
 
     /**
-     * When the paid order belongs to a client invoice, mark that invoice paid too.
+     * What a confirmed payment unlocks: a bought voucher, or a paid invoice
+     * (and the voucher used on it).
      *
      * @param  array<string, mixed>  $order
      */
-    private function settleInvoice(array $order, ?string $reference): void
+    private function settle(array $order, ?string $reference): void
     {
+        $orderId = (string) $order['order_id'];
+
+        if (! empty($order['voucher_issued'])) {
+            $this->vouchers->activate((string) $order['voucher_issued']);
+        }
+
         if (! empty($order['invoice'])) {
-            $this->invoices->markPaid((string) $order['invoice'], (string) $order['order_id'], $reference);
-        }
-    }
-
-    /**
-     * @param  array<string, mixed>  $data
-     * @return array<string, array<string, mixed>>
-     */
-    private function services(array $data): array
-    {
-        $services = [];
-        foreach ($data['services']['items'] ?? [] as $item) {
-            if (! empty($item['slug']) && isset($item['price'])) {
-                $services[$item['slug']] = $item;
+            if (! empty($order['voucher_used'])) {
+                $this->vouchers->redeem((string) $order['voucher_used'], (string) $order['invoice'], $orderId);
             }
+            $this->invoices->markPaid((string) $order['invoice'], $orderId, $reference, $order['voucher_used'] ?? null, isset($order['voucher_applied']) ? (int) $order['voucher_applied'] : null);
         }
-
-        return $services;
     }
 }

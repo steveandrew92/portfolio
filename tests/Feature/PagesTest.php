@@ -20,32 +20,33 @@ class PagesTest extends TestCase
 
     public function test_policy_pages_load(): void
     {
-        $this->get('/terms')->assertOk()->assertSee('What you buy at checkout');
+        $this->get('/terms')->assertOk()->assertSee('Quotes and invoices')->assertSee('forfeited');
         $this->get('/privacy')->assertOk()->assertSee('UU No. 27 Tahun 2022');
-        $this->get('/refund')->assertOk()->assertSee('Before work starts');
+        $this->get('/refund')->assertOk()->assertSee('Before work starts')->assertSee('Vouchers are not refundable');
     }
 
-    public function test_home_links_each_service_to_checkout(): void
+    public function test_home_has_no_deposit_booking_but_offers_vouchers(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Book now')
-            ->assertSee(route('checkout', ['service' => 'online-store']), false);
+            ->assertDontSee('Book now')
+            ->assertSee('Get a quote')
+            ->assertSee('Rp 9.700.000')
+            ->assertSee(route('vouchers'), false);
     }
 
-    public function test_checkout_page_is_public_again(): void
+    public function test_old_checkout_link_goes_to_vouchers(): void
     {
-        $this->get('/checkout?service=online-store')
-            ->assertOk()
-            ->assertSee('Rp 1.000.000');
+        $this->get('/checkout?service=online-store')->assertRedirect('/vouchers');
     }
 
-    public function test_start_page_points_to_checkout_and_invoices(): void
+    public function test_start_page_points_to_invoices_and_vouchers(): void
     {
         $this->get('/start')
             ->assertOk()
-            ->assertSee('Book now and pay the Rp 1.000.000 starting fee')
-            ->assertSee('Got an invoice?');
+            ->assertDontSee('starting fee')
+            ->assertSee('Got an invoice?')
+            ->assertSee('Buy a service voucher');
     }
 
     public function test_start_page_opens_the_brief(): void
