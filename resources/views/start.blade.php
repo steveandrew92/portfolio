@@ -1,0 +1,19 @@
+@extends('layouts.site', ['title' => 'Start a project', 'description' => 'Tell me what you want to build. You get the scope, timeline and price in writing before anything is paid.'])
+
+@section('content')
+<div class="wrap start">
+    <header class="start__head">
+        <p class="eyebrow">Create something cool</p>
+        <h1 class="disp start__title">Got a project?</h1>
+        <p class="start__lead">Answer a few quick questions. Stevent replies within one business day with the scope, timeline and price in writing. Nothing is paid until you agree.</p>
+        <ul class="start__points">
+            <li><span class="disp">01</span>About a minute to fill in</li>
+            <li><span class="disp">02</span>A written quote, no obligation</li>
+            <li><span class="disp">03</span>Or message on <a href="{{ $data['profile']['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+    </header>
+    <div class="start__chat">
+        @include('partials.ask', ['inline' => true, 'service' => $service])
+    </div>
+</div>
+@endsection

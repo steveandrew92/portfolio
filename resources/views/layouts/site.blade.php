@@ -26,18 +26,19 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-site-header>
-        <div class="wrap site-header__inner">
+        <div class="site-header__bar">
             <a href="{{ route('home') }}" class="brand" aria-label="{{ $profile['name'] }}, home">
                 <span class="brand__mark" aria-hidden="true">SA</span>
-                <span>{{ $profile['name'] }}</span>
+                <span class="brand__name">{{ $profile['name'] }}</span>
             </a>
-            <nav class="site-nav" aria-label="Main">
-                <a href="{{ route('home') }}#services">Services &amp; pricing</a>
-                <a href="{{ route('home') }}#cases">Cases</a>
-                <a href="{{ route('home') }}#process">How it works</a>
-                <a href="#contact">Contact</a>
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <a href="{{ route('home') }}#services">Services</a>
+                <a href="{{ route('home') }}#cases">Work</a>
+                <a href="{{ route('home') }}#process">Process</a>
+                <a href="{{ route('home') }}#contact">Contact</a>
             </nav>
-            <a href="{{ route('checkout') }}" class="pill">Let's talk</a>
+            <a href="{{ route('start') }}" class="nav-cta">Start a project <span aria-hidden="true">↗</span></a>
+            <button type="button" class="nav-toggle" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
         </div>
     </header>
 
@@ -89,7 +90,7 @@
             </dl>
             <span class="disp site-footer__mark" aria-hidden="true">{{ $profile['name'] }}</span>
             <div class="site-footer__base">
-                <span>© {{ date('Y') }} {{ $business['legal_name'] }}. Prices in Indonesian Rupiah (IDR). Payments by Duitku.</span>
+                <span>© {{ date('Y') }} {{ $business['legal_name'] }}. Prices in Indonesian Rupiah (IDR).</span>
                 <nav aria-label="Social">
                     @foreach(($profile['social'] ?? []) as $network => $url)
                         <a href="{{ $url }}" target="_blank" rel="noopener">{{ $network === 'github' ? 'GitHub' : ($network === 'linkedin' ? 'LinkedIn' : ucfirst($network)) }}</a>

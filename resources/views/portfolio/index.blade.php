@@ -75,7 +75,7 @@
                         <h3 class="disp svc-row__name">{{ $item['name'] }}</h3>
                         <p class="svc-row__text">{{ $item['summary'] }}</p>
                         <span class="svc-row__price">From {{ $rp($item['price']) }}</span>
-                        <a href="{{ route('checkout', ['service' => $item['slug']]) }}" class="pill pill--ghost svc-row__cta" aria-label="Book {{ $item['name'] }}, from {{ $rp($item['price']) }}">Book it →</a>
+                        <a href="{{ route('start', ['service' => $item['slug']]) }}" class="pill pill--ghost svc-row__cta" aria-label="Get a quote for {{ $item['name'] }}">Get a quote →</a>
                     </li>
                 @endforeach
             </ol>
@@ -197,7 +197,7 @@
                     <span class="contact-x__mail-label">Or write to</span>
                     <span class="contact-x__mail-addr">{{ $data['profile']['email'] }}</span>
                 </a>
-                <a href="{{ route('checkout') }}" class="contact-x__badge" aria-label="Create something cool">
+                <a href="{{ route('start') }}" class="contact-x__badge" aria-label="Create something cool">
                     <svg viewBox="0 0 200 200" aria-hidden="true">
                         <defs><path id="badge-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
                         <text><textPath href="#badge-ring" textLength="486" lengthAdjust="spacing">Create something cool · Create something cool ·</textPath></text>
@@ -207,36 +207,5 @@
             </div>
         </div>
     </section>
-    @php
-        $askConfig = [
-            'endpoint' => route('consult.store'),
-            'checkout' => route('checkout'),
-            'profile' => [
-                'name' => $data['profile']['name'],
-                'email' => $data['profile']['email'],
-                'whatsapp' => $data['profile']['whatsapp'],
-            ],
-            'services' => collect($services['items'])->map(fn ($s) => ['name' => $s['name'], 'slug' => $s['slug'], 'price' => (int) $s['price'], 'summary' => $s['summary']])->values(),
-            'cases' => collect($cases['items'])->map(fn ($c) => ['title' => $c['title'], 'role' => $c['role'], 'summary' => $c['summary']])->values(),
-            'steps' => collect($process['steps'])->map(fn ($st) => ['title' => $st['title'], 'text' => $st['text']])->values(),
-        ];
-    @endphp
-    <button type="button" class="ask-fab" data-ask-open aria-controls="ask" aria-expanded="false">
-        <span class="ask-fab__icon" aria-hidden="true"><span class="brand__mark"></span><span class="ask__dot"></span></span>
-        <span class="ask-fab__label">Ask me anything</span>
-    </button>
-    <section class="ask" id="ask" role="dialog" aria-labelledby="ask-title" hidden data-ask data-config='@json($askConfig)'>
-        <header class="ask__head">
-            <span class="ask__avatar" aria-hidden="true"><span class="brand__mark"></span><span class="ask__dot"></span></span>
-            <div class="ask__who">
-                <p class="ask__title" id="ask-title">Stevent's assistant</p>
-                <p class="ask__status">Usually replies in seconds</p>
-            </div>
-            <button type="button" class="ask__icon" data-ask-restart aria-label="Start over">↺</button>
-            <button type="button" class="ask__icon" data-ask-close aria-label="Close">✕</button>
-        </header>
-        <div class="ask__progress" data-ask-progress hidden><div class="ask__progress-bar"><span></span></div><small></small></div>
-        <div class="ask__log" data-ask-log aria-live="polite"></div>
-        <div class="ask__input" data-ask-input></div>
-    </section>
+    @include('partials.ask', ['inline' => false])
 @endsection

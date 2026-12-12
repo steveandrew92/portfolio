@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Illuminate\View\View;
 use Throwable;
 
 /**
@@ -20,6 +21,18 @@ class ConsultController extends Controller
     public function __construct(
         private readonly PortfolioDataService $portfolio,
     ) {}
+
+    public function create(Request $request): View
+    {
+        $data = $this->portfolio->all();
+        $slugs = collect($data['services']['items'])->pluck('slug')->all();
+        $service = $request->query('service');
+
+        return view('start', [
+            'data' => $data,
+            'service' => is_string($service) && in_array($service, $slugs, true) ? $service : null,
+        ]);
+    }
 
     public function store(Request $request): JsonResponse
     {

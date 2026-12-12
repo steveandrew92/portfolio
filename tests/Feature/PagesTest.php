@@ -15,7 +15,7 @@ class PagesTest extends TestCase
             ->assertSee('Online store')
             ->assertSeeInOrder(['NIB', '3108260070329'])
             ->assertSee('+62 812-8886-0700')
-            ->assertSee(route('checkout', ['service' => 'company-profile']), false);
+            ->assertSee(route('start', ['service' => 'company-profile']), false);
     }
 
     public function test_policy_pages_load(): void
@@ -25,12 +25,18 @@ class PagesTest extends TestCase
         $this->get('/refund')->assertOk()->assertSee('Before work starts');
     }
 
-    public function test_checkout_page_preselects_service(): void
+    public function test_checkout_now_sends_visitors_to_the_brief(): void
     {
         $this->get('/checkout?service=online-store')
+            ->assertRedirect('/start?service=online-store');
+    }
+
+    public function test_start_page_opens_the_brief(): void
+    {
+        $this->get('/start?service=online-store')
             ->assertOk()
             ->assertSee('Got a project?')
-            ->assertSee('value="online-store" data-name="Online store" data-price="1000000" checked', false)
-            ->assertSee('Pay with Duitku');
+            ->assertSee('data-ask-inline', false)
+            ->assertDontSee('Pay with Duitku');
     }
 }

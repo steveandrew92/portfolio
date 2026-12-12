@@ -63,7 +63,8 @@ const ICONS = {
 export function initAskChat() {
     const panel = document.querySelector('[data-ask]');
     const fab = document.querySelector('[data-ask-open]');
-    if (!panel || !fab) return;
+    const inline = panel?.hasAttribute('data-ask-inline');
+    if (!panel || (!fab && !inline)) return;
 
     const config = JSON.parse(panel.dataset.config || '{}');
     const log = panel.querySelector('[data-ask-log]');
@@ -145,7 +146,7 @@ export function initAskChat() {
                     el.rel = 'noopener';
                 }
                 el.addEventListener('click', () => {
-                    if (opt.href.startsWith('#')) close();
+                    if (!inline && opt.href.startsWith('/#') && location.pathname === '/') close();
                 });
             } else {
                 el = document.createElement('button');
@@ -250,8 +251,24 @@ export function initAskChat() {
     }
 
     function greet() {
+        if (inline) {
+            startInline();
+            return;
+        }
         hello();
         choices(mainOptions(), 'cards');
+    }
+
+    // On the Start page the chat opens straight into the project brief.
+    function startInline() {
+        const picked = services.find((sv) => sv.slug === config.service);
+        if (picked && PROJECT_TYPES[picked.name]) {
+            brief = { type: null, answers: [] };
+            me(picked.name);
+            pickType(picked.name, `Great, let's scope your ${picked.name.toLowerCase()}. It takes about a minute.`);
+            return;
+        }
+        projectStart();
     }
 
     async function work() {
@@ -263,18 +280,18 @@ export function initAskChat() {
         card('ask__cases', cases.slice(0, 3).map((c) => `<div class="ask__case"><p class="ask__case-role">${esc(c.role)}</p><p class="ask__case-title">${esc(c.title)}</p><p>${esc(c.summary)}</p></div>`).join(''));
         const lines = cases.length > 3 ? [`Plus ${cases.length - 3} more in the Cases section.`] : ['Want to build something like this?'];
         flow(lines, [
-            { label: 'See all cases', href: '#cases' },
+            { label: 'See all cases', href: '/#cases' },
             ...backOptions(),
         ]);
     }
 
     function pricing() {
         const lines = [
-            `Every project starts from ${rupiah(minPrice)}. That is the starting fee you pay at checkout.`,
-            'The final price follows the scope. You get it in writing before any work starts, and you decide.',
+            `Projects start from around ${rupiah(minPrice)}. The final price follows the scope.`,
+            'You get the scope, timeline and price in writing first. Nothing is paid until you agree.',
         ];
         flow(lines, [
-            { label: 'See services & pricing', href: '#services' },
+            { label: 'See services & pricing', href: '/#services' },
             ...backOptions(),
         ]);
     }
@@ -456,14 +473,7 @@ export function initAskChat() {
         const wa = `${config.profile?.whatsapp || ''}?text=${encodeURIComponent(waText)}`;
 
         const options = [];
-        if (service) {
-            options.push({
-                label: `Book ${service.name} · from ${rupiah(service.price)}`,
-                href: `${config.checkout}?service=${encodeURIComponent(service.slug)}`,
-                primary: true,
-            });
-        }
-        options.push({ label: 'Also send on WhatsApp', href: wa, external: true });
+        options.push({ label: 'Also send it on WhatsApp', hint: 'Faster reply', href: wa, external: true, primary: true });
         options.push({ label: 'Back to start', run: menu });
 
         progress(1, 1);
@@ -504,6 +514,13 @@ export function initAskChat() {
         brief = { type: null, answers: [] };
         progress(0, 0);
         greet();
+    }
+
+    if (inline) {
+        panel.querySelector('[data-ask-restart]').addEventListener('click', restart);
+        started = true;
+        greet();
+        return;
     }
 
     fab.addEventListener('click', open);

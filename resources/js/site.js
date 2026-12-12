@@ -4,6 +4,15 @@ export function initSite() {
         const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
         onScroll();
         window.addEventListener('scroll', onScroll, { passive: true });
+
+        const toggle = header.querySelector('[data-nav-toggle]');
+        const setOpen = (open) => {
+            header.classList.toggle('is-menu', open);
+            toggle?.setAttribute('aria-expanded', String(open));
+        };
+        toggle?.addEventListener('click', () => setOpen(!header.classList.contains('is-menu')));
+        header.querySelectorAll('.site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+        document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
     }
 
     initPhotoReveal();
