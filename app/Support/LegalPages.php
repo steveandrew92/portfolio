@@ -36,7 +36,7 @@ class LegalPages
                         'You use a voucher by entering its code on an invoice payment page. Buying a voucher does not book a start date: we agree the scope and timing first, as for any project.',
                         'Only one voucher can be used per payment. If the invoice is bigger than the voucher, you pay the rest.',
                         'If the voucher is worth more than the invoice, the rest of its value is forfeited. The payment page shows how much would be forfeited and asks you to confirm before the voucher is used.',
-                        'A voucher can only be used for our services. It cannot be exchanged for cash.',
+                        'A voucher can only be used for our services. It cannot be exchanged for cash or refunded, whether or not it has been used.',
                         'Keep your voucher code safe. Anyone who has the code can use it.',
                     ]],
                     ['heading' => 'Prices and payment', 'list' => [
@@ -84,7 +84,7 @@ class LegalPages
                         'Third-party costs paid on your behalf, such as domains, hosting or paid plugins, once purchased.',
                         'Voucher value forfeited because the voucher was worth more than the invoice it paid.',
                     ]],
-                    ['heading' => 'Vouchers', 'paras' => ['[TO CONFIRM: whether an unused voucher can be refunded, and until when.] A voucher that has been used counts as payment for that invoice, so the rules above apply to the work it paid for.']],
+                    ['heading' => 'Vouchers', 'paras' => ['Vouchers are not refundable. Once paid, a voucher cannot be exchanged for cash, whether or not it has been used. A voucher that has been used counts as payment for that invoice, so the rules above apply to the work it paid for.']],
                     ['heading' => 'How to ask for a refund', 'paras' => ['Email us with your order number and the reason. We reply within 3 business days. Approved refunds are paid in Indonesian Rupiah to the original payment method or to a bank account in your name within 14 business days.']],
                 ],
             ],

@@ -22,7 +22,7 @@ class PagesTest extends TestCase
     {
         $this->get('/terms')->assertOk()->assertSee('Quotes and invoices')->assertSee('forfeited');
         $this->get('/privacy')->assertOk()->assertSee('UU No. 27 Tahun 2022');
-        $this->get('/refund')->assertOk()->assertSee('Before work starts');
+        $this->get('/refund')->assertOk()->assertSee('Before work starts')->assertSee('Vouchers are not refundable');
     }
 
     public function test_home_has_no_deposit_booking_but_offers_vouchers(): void

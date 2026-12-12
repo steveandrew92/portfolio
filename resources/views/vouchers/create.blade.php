@@ -43,7 +43,7 @@
                 <li>Use it on an invoice for any of my services, once we have agreed the scope in writing.</li>
                 <li>One voucher per payment. If the invoice is bigger, you pay the rest.</li>
                 <li>If the voucher is worth more than the invoice, the rest is forfeited. You are warned before it is used.</li>
-                <li>It can't be exchanged for cash, and it expires {{ $validMonths }} months after purchase.</li>
+                <li>It can't be refunded or exchanged for cash, and it expires {{ $validMonths }} months after purchase.</li>
             </ul>
 
             <fieldset class="q-step">
