@@ -263,7 +263,7 @@ Workflow menjalankan `git pull` di server, jadi server harus bisa mengambil kode
 cd ~/domains/steventandrean.id/public_html/portfolio
 git remote -v
 # jika masih git@github.com:..., ganti:
-git remote set-url origin https://github.com/steveandrew92/portfolio.git
+git remote set-url origin https://github.com/steveandrew92/steventandrean.id.git
 ```
 
 ### F5. Uji
