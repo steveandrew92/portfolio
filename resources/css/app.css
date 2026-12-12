@@ -527,12 +527,12 @@ a { color: inherit; }
 /* ---------- Home hero: matches steventandrean.dev ---------- */
 .is-home .site-header:not(.is-scrolled) { background: transparent; backdrop-filter: none; }
 .hero {
-    min-height: 100dvh; margin-top: -85px; padding: 0 0 48px; background: #fff;
+    min-height: 100dvh; margin-top: -85px; padding: 0; background: #fff;
     display: grid; place-items: center; align-content: center;
 }
-.hero .marquees { gap: 0; opacity: 0.1; transform: translateY(-3.5vh);
-    -webkit-mask-image: radial-gradient(ellipse 52% 44% at 50% 52%, transparent 0%, transparent 36%, #000 70%);
-    mask-image: radial-gradient(ellipse 52% 44% at 50% 52%, transparent 0%, transparent 36%, #000 70%); }
+.hero .marquees { gap: 0; opacity: 0.1; transform: none;
+    -webkit-mask-image: radial-gradient(ellipse 52% 44% at 50% 50%, transparent 0%, transparent 36%, #000 70%);
+    mask-image: radial-gradient(ellipse 52% 44% at 50% 50%, transparent 0%, transparent 36%, #000 70%); }
 .hero .marquee { line-height: 0.9; }
 .hero .marquee__item { font-size: clamp(3.6rem, 2.8rem + 4vw, 6.4rem); line-height: 0.9; padding-right: 0.28em; color: #000; }
 .hero__logo::before { inset: -8% -4% 28% -4%;
@@ -559,7 +559,6 @@ a { color: inherit; }
 .hero .status__dot { width: 0.5rem; height: 0.5rem; }
 
 @media (max-width: 1024px) {
-    .hero { padding-bottom: 64px; }
     .hero .marquee__item { font-size: clamp(2.8rem, 8vw, 4.8rem); }
     .hero__logo img { width: min(380px, 72vw); max-height: min(18vh, 132px); }
     .hero__logo::before { inset: -6% -3% 30% -3%; }

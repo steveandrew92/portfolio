@@ -14,9 +14,9 @@
     <section class="hero" aria-labelledby="hero-title">
         <div class="marquees" aria-hidden="true">
             @foreach($hero['marquees'] as $row)
-                <div class="marquee" data-direction="{{ $row['direction'] }}" data-marquee-id="{{ \Illuminate\Support\Str::snake(\Illuminate\Support\Str::lower($row['text'])) }}" style="--duration: {{ (int) $row['duration'] }}s">
+                <div class="marquee" data-direction="{{ $row['direction'] }}" data-marquee-id="{{ \Illuminate\Support\Str::snake(\Illuminate\Support\Str::lower($row['text'])) }}" style="--duration: {{ round((int) $row['duration'] * 8 / 3) }}s">
                     <div class="marquee__track">
-                        @for($i = 0; $i < 6; $i++)
+                        @for($i = 0; $i < 16; $i++)
                             <span class="marquee__item">{{ $row['text'] }}</span>
                         @endfor
                     </div>
