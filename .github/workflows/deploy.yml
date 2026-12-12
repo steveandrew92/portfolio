@@ -1,0 +1,103 @@
+name: Deploy to Hostinger
+
+# Runs the tests, then updates https://steventandrean.id over SSH.
+# Starts on every push to main, or by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never run two deploys at the same time.
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+
+      - name: Install PHP packages
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Prepare .env
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Run tests
+        run: php artisan test
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that the secrets are set
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          SSH_HOST: ${{ secrets.HOSTINGER_HOST }}
+          SSH_USER: ${{ secrets.HOSTINGER_USER }}
+        run: |
+          missing=""
+          [ -n "$SSH_KEY" ]  || missing="$missing HOSTINGER_SSH_KEY"
+          [ -n "$SSH_HOST" ] || missing="$missing HOSTINGER_HOST"
+          [ -n "$SSH_USER" ] || missing="$missing HOSTINGER_USER"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing GitHub secrets:$missing. See HOSTINGER-DEPLOY.md, Bagian F."
+            exit 1
+          fi
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+          SSH_HOST: ${{ secrets.HOSTINGER_HOST }}
+          SSH_PORT: ${{ secrets.HOSTINGER_PORT || '22' }}
+          KNOWN_HOSTS: ${{ secrets.HOSTINGER_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" > ~/.ssh/known_hosts
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Update the site on Hostinger
+        env:
+          SSH_HOST: ${{ secrets.HOSTINGER_HOST }}
+          SSH_USER: ${{ secrets.HOSTINGER_USER }}
+          SSH_PORT: ${{ secrets.HOSTINGER_PORT || '22' }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes \
+            "$SSH_USER@$SSH_HOST" 'bash -ls' <<'REMOTE'
+          set -euo pipefail
+          PHP=/opt/alt/php84/usr/bin/php
+          COMPOSER="$(command -v composer || echo /usr/local/bin/composer)"
+          cd ~/domains/steventandrean.id/public_html/portfolio
+
+          if ! git diff --quiet || ! git diff --cached --quiet; then
+            echo "Files on the server were changed by hand, so the update stopped to keep them safe:"
+            git status --short
+            echo "Copy those changes into the repository first, then run: git checkout -- <file>"
+            exit 1
+          fi
+
+          git pull --ff-only origin main
+          "$PHP" "$COMPOSER" install --no-dev --optimize-autoloader --no-interaction
+          mkdir -p storage/app/private/orders
+          "$PHP" artisan route:clear
+          "$PHP" artisan config:cache
+          "$PHP" artisan view:cache
+          echo "Deployed $(git rev-parse --short HEAD)"
+          REMOTE
