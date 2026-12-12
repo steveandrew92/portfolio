@@ -281,9 +281,11 @@ a { color: inherit; }
     .contact-x__lead { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
-    .contact-x__title { font-size: clamp(72px, 24vw, 120px); }
+    .contact-x__title { font-size: clamp(80px, 30vw, 150px); }
     .contact-x__photo { width: 1.3em; }
-    .contact-x__badge { width: 112px; }
+    .contact-x__foot { grid-template-columns: 1fr; }
+    .contact-x__mail-addr { font-size: 17px; overflow-wrap: normal; }
+    .contact-x__badge { width: 112px; justify-self: end; margin-top: -8px; }
     .contact-x__badge text { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
