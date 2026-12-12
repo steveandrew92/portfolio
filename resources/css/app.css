@@ -301,6 +301,14 @@ a { color: inherit; }
 .facts > div { flex: 1 1 220px; min-width: 0; }
 .facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted-on-navy); margin-bottom: 8px; }
 .facts dd { margin: 0; font-size: 15px; }
+.biz { display: flex; flex-direction: column; gap: 4px; }
+.biz__name { font-size: 15px; }
+.biz__meta { font-size: 13px; color: var(--muted-on-navy); }
+.biz__ids { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line-on-navy); display: grid; gap: 10px; }
+.biz__ids > div { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: baseline; }
+.biz__ids dt { font-size: 11px; letter-spacing: 0.16em; color: var(--muted-on-navy); margin: 0; }
+.biz__ids dd { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.biz__ids small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.45; letter-spacing: 0; color: var(--muted-on-navy); }
 .site-footer__mark { display: block; font-size: clamp(80px, 15vw, 220px); padding-bottom: 12px; overflow: hidden; white-space: nowrap; }
 .site-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 20px 32px; border-top: 1px solid var(--line-on-navy); font-size: 13px; color: var(--muted-on-navy); }
 .site-footer__base nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }

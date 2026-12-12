@@ -49,7 +49,21 @@
             <dl class="facts">
                 <div>
                     <dt>Business</dt>
-                    <dd>{{ $business['legal_name'] }}<br>{{ $business['entity'] }}<br>NIB {{ $business['nib'] }}<br>KBLI {{ $business['kbli'] }}</dd>
+                    @php
+                        $entityParts = array_map(
+                            fn ($part) => ucfirst(trim($part)),
+                            explode(',', preg_replace('/\s*\(.*?\)/', '', $business['entity'])),
+                        );
+                        [$kbliCode, $kbliLabel] = array_pad(array_map('trim', explode('·', $business['kbli'], 2)), 2, '');
+                    @endphp
+                    <dd class="biz">
+                        <span class="biz__name">{{ $business['legal_name'] }}</span>
+                        <span class="biz__meta">{{ implode(' · ', $entityParts) }}</span>
+                        <dl class="biz__ids">
+                            <div><dt>NIB</dt><dd>{{ $business['nib'] }}</dd></div>
+                            <div><dt>KBLI</dt><dd>{{ $kbliCode }}@if($kbliLabel)<small>{{ $kbliLabel }}</small>@endif</dd></div>
+                        </dl>
+                    </dd>
                 </div>
                 <div>
                     <dt>Contact</dt>
