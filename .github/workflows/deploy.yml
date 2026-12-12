@@ -96,6 +96,8 @@ jobs:
           git pull --ff-only origin main
           "$PHP" "$COMPOSER" install --no-dev --optimize-autoloader --no-interaction
           mkdir -p storage/app/private/orders
+          # portfolio.json is cached for 5 minutes; drop it so new content shows at once.
+          "$PHP" artisan cache:forget portfolio.data
           "$PHP" artisan route:clear
           "$PHP" artisan config:cache
           "$PHP" artisan view:cache
