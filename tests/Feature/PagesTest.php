@@ -21,8 +21,8 @@ class PagesTest extends TestCase
     public function test_home_has_under_the_hood_then_the_cases(): void
     {
         $html = $this->get('/')->assertOk()
-            ->assertSeeInOrder(['Stalk the services', 'Under the hood', 'Payments', 'Admin dashboard', 'Speed and Google', 'Stalk the cases', 'Built for', 'Everglow'])
-            ->assertSee('Worried checkout breaks when real money moves?')
+            ->assertSeeInOrder(['Stalk the services', 'Under the hood', 'Payments', 'Back office', 'Messages that go out on their own', 'Stalk the cases', 'Featured', 'GritMind Race', 'Built for', 'logo-gritmind.webp', 'logo-everglow.webp'])
+            ->assertSee('Afraid a customer pays and the order never finds out?')
             ->assertSee('https://blizanac.id', false)
             ->assertDontSee('/checkout', false)
             ->assertDontSee('pay the starting fee')

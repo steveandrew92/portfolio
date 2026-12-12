@@ -125,9 +125,9 @@
             </header>
             <ol class="case-list">
                 @foreach($cases['items'] as $case)
-                    <li class="case-row" data-reveal>
+                    <li class="case-row{{ !empty($case['featured']) ? ' case-row--featured' : '' }}" data-reveal>
                         <div class="case-row__info">
-                            <p class="case-row__meta"><span>{{ $case['year'] }}</span><span>{{ $case['role'] }}</span></p>
+                            <p class="case-row__meta">@if(!empty($case['featured']))<span class="case-row__badge">Featured</span>@endif<span>{{ $case['year'] }}</span><span>{{ $case['role'] }}</span></p>
                             <h3 class="disp case-row__title">
                                 @if(!empty($case['link']))
                                     <a href="{{ $case['link'] }}" target="_blank" rel="noopener">{{ $case['title'] }} <span aria-hidden="true">↗</span></a>
@@ -151,7 +151,7 @@
                         </div>
                         @if(!empty($case['cover']))
                             <a class="case-row__shot" href="{{ $case['link'] ?? '#' }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                                <img src="{{ $case['cover'] }}" alt="" width="960" height="600" loading="lazy" decoding="async">
+                                <img src="{{ $case['cover'] }}" alt="" width="1920" height="1320" loading="lazy" decoding="async">
                             </a>
                         @endif
                     </li>
@@ -168,7 +168,7 @@
                             <li>
                                 <a href="{{ $brand['link'] }}" target="_blank" rel="noopener" aria-label="{{ $brand['title'] }}">
                                     @if(!empty($brand['logo']))
-                                        <img src="{{ $brand['logo'] }}" alt="{{ $brand['title'] }}" height="40" loading="lazy">
+                                        <img src="{{ $brand['logo'] }}" alt="{{ $brand['title'] }}" loading="lazy" decoding="async">
                                     @else
                                         <span class="disp">{{ $brand['title'] }}</span>
                                     @endif

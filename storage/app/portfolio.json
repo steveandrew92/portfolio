@@ -92,57 +92,63 @@
   "under_the_hood": {
     "eyebrow": "Under the hood",
     "title": "Under the hood",
-    "lead": "The parts people worry are too hard to build. Each one is a normal day of work here.",
+    "lead": "The parts people think are too hard to build. Every card below is running in a live project today.",
     "items": [
       {
         "title": "Payments",
-        "worry": "Worried checkout breaks when real money moves?",
-        "built": "Payment gateways such as Duitku and Xendit, wired to your orders.",
-        "result": "Customers pay, and orders mark themselves paid.",
-        "proof": "Blizanac"
+        "worry": "Afraid a customer pays and the order never finds out?",
+        "built": "Xendit invoices for virtual accounts, e-wallets and QRIS, and Duitku on this very site. Every callback is verified, duplicates are ignored, and the invoice is checked again with the gateway before anything is marked paid.",
+        "result": "Money comes in and the order updates itself.",
+        "proof": "Blizanac · GritMind Race"
       },
       {
         "title": "Shipping",
-        "worry": "Typing shipping costs by hand for every order?",
-        "built": "Courier rates and tracking pulled into checkout.",
-        "result": "Customers see the real cost before they pay."
-      },
-      {
-        "title": "Member accounts",
-        "worry": "Afraid of passwords and customer data leaking?",
-        "built": "Sign-in, roles and member areas on proven, tested auth.",
-        "result": "Each person sees only what is theirs."
-      },
-      {
-        "title": "Admin dashboard",
-        "worry": "Still running the business from spreadsheets?",
-        "built": "One admin for products, orders and customers.",
-        "result": "Your team updates everything without calling a developer.",
+        "worry": "Still quoting shipping costs by hand in chat?",
+        "built": "Live courier rates from Biteship right in checkout, same-day Gojek and Grab included, and a tracking timeline on every order.",
+        "result": "Customers see the real cost and where their parcel is.",
         "proof": "Blizanac"
       },
       {
-        "title": "Stock sync",
-        "worry": "Selling something online that is already gone from the shelf?",
-        "built": "One stock record, synced to your store and sales channels.",
-        "result": "The same number everywhere."
+        "title": "Sign-in and roles",
+        "worry": "Worried about passwords and who can see what?",
+        "built": "Sign in with Google and Apple, verified on the server. Email accounts, guest checkout, staff roles with their own permissions, and one-tap account deletion.",
+        "result": "Each person sees only what is theirs.",
+        "proof": "GritMind Race · Blizanac · Everglow"
       },
       {
-        "title": "Notifications",
-        "worry": "Customers keep asking whether their order is done?",
-        "built": "Automatic WhatsApp and email updates at each step.",
-        "result": "Fewer chats, calmer customers."
+        "title": "Back office",
+        "worry": "Running the business from five spreadsheets?",
+        "built": "One admin for products, vouchers, suppliers, purchase orders, production runs, resellers and a double-entry journal, with CSV reports for finance.",
+        "result": "Your team runs the day without calling a developer.",
+        "proof": "Blizanac"
       },
       {
-        "title": "Migration",
-        "worry": "Scared of losing data when you leave the old site?",
-        "built": "Content, users and orders moved over and checked before launch.",
-        "result": "New site, same data, no gap."
+        "title": "Stock that adds up",
+        "worry": "Selling something that is already gone?",
+        "built": "Stock is held the moment someone checks out, committed when they pay and released if the invoice expires. Batches ship oldest first.",
+        "result": "No overselling, and nothing left to expire on the shelf.",
+        "proof": "Blizanac"
       },
       {
-        "title": "Speed and Google",
-        "worry": "Slow pages and nowhere on Google?",
-        "built": "Light pages, clean markup and search basics done right.",
-        "result": "Pages load fast and search engines can read them."
+        "title": "Apps and devices",
+        "worry": "Need more than a website?",
+        "built": "Flutter apps for iOS, Android, tablets and Windows or macOS, talking to NFC wristbands, USB RFID readers and Bluetooth receipt printers.",
+        "result": "Live on the App Store and Google Play.",
+        "proof": "GritMind Race · Everglow"
+      },
+      {
+        "title": "Works offline",
+        "worry": "What happens when the venue Wi-Fi drops?",
+        "built": "Every scan and check-in is saved on the device first, then synced when the connection is back. Nothing gets lost, and nothing is counted twice.",
+        "result": "Race timing and guest check-in keep going.",
+        "proof": "GritMind Race · Everglow"
+      },
+      {
+        "title": "Messages that go out on their own",
+        "worry": "Customers keep asking whether it is done?",
+        "built": "Emails at every order step, WhatsApp broadcasts to whole guest lists, and an official WhatsApp Cloud API gateway with campaigns, templates and signed webhooks.",
+        "result": "People hear from you before they need to ask.",
+        "proof": "Blizanac · Everglow · pssst"
       }
     ]
   },
