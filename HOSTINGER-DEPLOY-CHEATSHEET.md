@@ -10,6 +10,10 @@ git commit -m "pesan singkat"
 git push origin main
 ```
 
+## Otomatis
+
+Setelah Bagian F di `HOSTINGER-DEPLOY.md` selesai, push ke `main` sudah cukup: GitHub Actions menjalankan tes lalu memperbarui server. Langkah SSH di bawah hanya untuk cadangan.
+
 ## Hostinger SSH
 
 ```bash

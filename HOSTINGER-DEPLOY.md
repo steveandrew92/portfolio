@@ -223,6 +223,60 @@ Pastikan folder `storage/app/private` bisa ditulis oleh PHP.
 
 ---
 
+## Bagian F — Deploy otomatis dari GitHub
+
+Setelah disiapkan sekali, setiap push atau merge ke `main` menjalankan tes lalu memperbarui server Hostinger sendiri (langkah C2 tidak perlu diketik lagi). Alurnya ada di `.github/workflows/deploy.yml` dan bisa juga dijalankan manual dari tab **Actions → Deploy to Hostinger → Run workflow**.
+
+### F1. Buat kunci SSH khusus deploy (di laptop)
+
+```bash
+ssh-keygen -t ed25519 -C "github-deploy" -f ~/.ssh/hostinger_deploy -N ""
+```
+
+Ini membuat dua file: `hostinger_deploy` (kunci rahasia) dan `hostinger_deploy.pub` (kunci publik).
+
+### F2. Daftarkan kunci publik di Hostinger
+
+**hPanel → Advanced → SSH Access → SSH keys → Add SSH key**, tempel isi `~/.ssh/hostinger_deploy.pub`.
+
+Di halaman yang sama, catat **IP/host**, **username**, dan **port** SSH.
+
+### F3. Simpan rahasia di GitHub
+
+Repo → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Nama secret | Isi |
+|-------------|-----|
+| `HOSTINGER_SSH_KEY` | Seluruh isi file `~/.ssh/hostinger_deploy` (termasuk baris BEGIN/END) |
+| `HOSTINGER_HOST` | Host SSH dari hPanel |
+| `HOSTINGER_USER` | Username SSH dari hPanel |
+| `HOSTINGER_PORT` | Port SSH dari hPanel (kosongkan jika 22) |
+| `HOSTINGER_KNOWN_HOSTS` | *(Opsional, lebih aman)* hasil `ssh-keyscan -p PORT HOST` dari laptop |
+
+Kunci rahasia hanya disimpan di GitHub Secrets. Jangan di-commit dan jangan dikirim ke siapa pun.
+
+### F4. Pastikan server bisa `git pull` sendiri
+
+Workflow menjalankan `git pull` di server, jadi server harus bisa mengambil kode dari GitHub tanpa password. Jika `git pull` di server selama ini sudah jalan tanpa ditanya apa pun, lewati langkah ini. Jika tidak, karena repo ini publik, ganti remote ke HTTPS:
+
+```bash
+cd ~/domains/steventandrean.id/public_html/portfolio
+git remote -v
+# jika masih git@github.com:..., ganti:
+git remote set-url origin https://github.com/steveandrew92/steventandrean.id.git
+```
+
+### F5. Uji
+
+Buka **Actions → Deploy to Hostinger → Run workflow**. Jika hijau, buka https://steventandrean.id.
+
+Catatan:
+
+- Jika `portfolio.json` atau file lain pernah diubah langsung di server, deploy berhenti dan menampilkan file mana. Salin perubahannya ke repo dulu, lalu di server jalankan `git checkout -- <file>`.
+- `.env` (termasuk kunci Duitku) tetap diisi manual di server; workflow tidak menyentuhnya.
+
+---
+
 ## Troubleshooting
 
 | Gejala | Solusi |
