@@ -72,4 +72,14 @@ class PagesTest extends TestCase
             ->assertSee('data-ask-inline', false)
             ->assertDontSee('Pay with Duitku');
     }
+
+    public function test_start_page_offers_only_build_projects(): void
+    {
+        $this->get('/start?service=fixes-and-care')
+            ->assertOk()
+            ->assertSee('Online store')
+            ->assertDontSee('System analysis')
+            ->assertDontSee('Fixes &amp; care', false)
+            ->assertDontSee('"service":"fixes-and-care"', false);
+    }
 }
