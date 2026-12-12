@@ -65,7 +65,7 @@
                 <p class="eyebrow">{{ $services['eyebrow'] }}</p>
                 <h2 class="disp sec-head__title" id="services-title" data-reveal>{{ $services['title'] }}<sup class="sec-head__count">({{ str_pad((string) count($services['items']), 2, '0', STR_PAD_LEFT) }})</sup></h2>
                 <div class="sec-head__meta">
-                    <p>{{ $services['lead'] }}</p>
+                    <p>Pick a starting point. The final price follows the scope, and you get it in writing before any work starts.</p>
                 </div>
             </header>
             <ol class="svc-list">

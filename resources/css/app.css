@@ -801,17 +801,17 @@ main { padding-top: 96px; }
 .ask__log > * { flex-shrink: 0; }
 
 /* ---------- Start a project (brief page) ---------- */
-.start { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding-block: clamp(40px, 6vw, 88px) clamp(64px, 8vw, 120px); }
-.start__head { position: sticky; top: 120px; }
+.start { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: start; padding-block: clamp(24px, 3vw, 40px) clamp(64px, 8vw, 120px); }
+.start__head { position: sticky; top: 120px; padding-top: 12px; }
 .start__title { font-size: clamp(64px, 8.5vw, 132px); line-height: 0.88; margin: 14px 0 24px; }
 .start__lead { font-size: clamp(17px, 1.3vw, 19px); line-height: 1.6; max-width: 34ch; color: var(--muted, #4a5b66); }
 .start__points { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 14px; }
 .start__points li { display: flex; align-items: baseline; gap: 14px; font-size: 15px; }
-.start__points .disp { font-size: 22px; color: rgba(11, 42, 58, 0.35); min-width: 30px; }
+.start__num { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; color: #fff; background: var(--navy); border-radius: 999px; padding: 4px 8px; }
 .start__points a { color: inherit; text-underline-offset: 3px; }
 .ask.ask--inline {
     position: relative; inset: auto; right: auto; bottom: auto; z-index: 1;
-    width: 100%; height: min(760px, calc(100dvh - 140px)); min-height: 560px;
+    width: 100%; height: min(720px, calc(100dvh - 164px)); min-height: 480px;
     opacity: 1; transform: none; box-shadow: 0 30px 80px -30px rgba(11, 42, 58, 0.35), 0 0 0 1px rgba(11, 42, 58, 0.08);
 }
 @media (max-width: 900px) {
