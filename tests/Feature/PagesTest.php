@@ -6,22 +6,23 @@ use Tests\TestCase;
 
 class PagesTest extends TestCase
 {
-    public function test_home_shows_services_prices_and_business_details(): void
+    public function test_home_shows_voucher_products_with_prices_and_business_details(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Stalk the services')
-            ->assertSee('From Rp 1.000.000')
-            ->assertSee('Online store')
+            ->assertDontSee('id="services"', false)
+            ->assertDontSee('#services', false)
+            ->assertSeeInOrder(['id="vouchers"', 'Rp 1.000.000', 'Rp 950.000', 'Rp 5.000.000', 'Rp 4.850.000', 'Rp 10.000.000', 'Rp 9.700.000'], false)
+            ->assertSee(route('vouchers', ['voucher' => '5m']), false)
+            ->assertSee(route('start'), false)
             ->assertSeeInOrder(['NIB', '3108260070329'])
-            ->assertSee('+62 812-8886-0700')
-            ->assertSee(route('start', ['service' => 'company-profile']), false);
+            ->assertSee('+62 812-8886-0700');
     }
 
     public function test_home_has_under_the_hood_then_the_cases(): void
     {
         $html = $this->get('/')->assertOk()
-            ->assertSeeInOrder(['Stalk the services', 'Under the hood', 'Payments', 'Back office', 'Messages that go out on their own', 'Stalk the cases', 'Featured', 'GritMind Race', 'Built for', 'logo-gritmind.webp', 'logo-everglow.webp'])
+            ->assertSeeInOrder(['Stalk the cases', 'Under the hood', 'Payments', 'Back office', 'Messages that go out on their own', 'Stalk the cases', 'Featured', 'GritMind Race', 'Built for', 'logo-gritmind.webp', 'logo-everglow.webp', 'Vouchers', 'How it works'])
             ->assertSee('Afraid a customer pays and the order never finds out?')
             ->assertSee('https://blizanac.id', false)
             ->assertDontSee('/checkout', false)

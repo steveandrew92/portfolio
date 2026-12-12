@@ -8,6 +8,7 @@
     $process = $data['process'];
     $cta = $data['cta'];
     $from = collect($services['items'])->min('price');
+    $voucherTiers = config('vouchers.tiers', []);
     $rp = fn ($n) => 'Rp '.number_format((int) $n, 0, ',', '.');
 @endphp
 
@@ -47,7 +48,7 @@
                 <img class="hover-shot__img" alt="" width="480" height="320" decoding="async">
             </div>
         </div>
-        <a class="hero-scroll" href="#services" aria-label="Scroll to services">
+        <a class="hero-scroll" href="#under-the-hood" aria-label="Scroll to the work">
             <span class="hero-scroll__label">Scroll</span>
             <span class="hero-scroll__mouse" aria-hidden="true"><span class="hero-scroll__wheel"></span></span>
         </a>
@@ -57,35 +58,6 @@
                 <a href="{{ $data['profile']['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a>
             </nav>
             <a class="status" href="#contact"><span class="status__dot" aria-hidden="true"></span>Open for work</a>
-        </div>
-    </section>
-
-    <section class="section" id="services" aria-labelledby="services-title">
-        <div class="wrap">
-            <header class="sec-head">
-                <p class="eyebrow">{{ $services['eyebrow'] }}</p>
-                <h2 class="disp sec-head__title" id="services-title" data-reveal>{{ $services['title'] }}<sup class="sec-head__count">({{ str_pad((string) count($services['items']), 2, '0', STR_PAD_LEFT) }})</sup></h2>
-                <div class="sec-head__meta">
-                    <p>Pick a starting point and get a quote. The final price follows the scope, in writing before anything is paid. You then pay by invoice.</p>
-                </div>
-            </header>
-            <ol class="svc-list">
-                @foreach($services['items'] as $i => $item)
-                    <li class="svc-row" data-reveal>
-                        <span class="svc-row__no">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                        <h3 class="disp svc-row__name">{{ $item['name'] }}</h3>
-                        <p class="svc-row__text">{{ $item['summary'] }}</p>
-                        <span class="svc-row__price">From {{ $rp($item['price']) }}</span>
-                        <span class="svc-row__ctas">
-                            <a href="{{ route('start', ['service' => $item['slug']]) }}" class="pill pill--ghost svc-row__cta" aria-label="Get a quote for {{ $item['name'] }}">Get a quote →</a>
-                        </span>
-                    </li>
-                @endforeach
-            </ol>
-            <div class="svc-vouchers" id="vouchers" data-reveal>
-                <p><strong>Planning a project for later?</strong> Buy a service voucher now and pay less: worth Rp 1.000.000 for Rp 950.000, Rp 5.000.000 for Rp 4.850.000, or Rp 10.000.000 for Rp 9.700.000.</p>
-                <a href="{{ route('vouchers') }}" class="pill pill--ghost">See vouchers →</a>
-            </div>
         </div>
     </section>
 
@@ -178,6 +150,30 @@
                     </ul>
                 </div>
             @endif
+        </div>
+    </section>
+
+    <section class="section" id="vouchers" aria-labelledby="vouchers-title">
+        <div class="wrap">
+            <header class="sec-head">
+                <p class="eyebrow">Service vouchers</p>
+                <h2 class="disp sec-head__title" id="vouchers-title" data-reveal>Vouchers<sup class="sec-head__count">({{ str_pad((string) count($voucherTiers), 2, '0', STR_PAD_LEFT) }})</sup></h2>
+                <div class="sec-head__meta">
+                    <p>Planning a project for later? Buy credit now for less than it is worth, then use it on any invoice once the scope is agreed. Paid securely through Duitku.</p>
+                </div>
+            </header>
+            <ol class="vh-grid">
+                @foreach($voucherTiers as $key => $tier)
+                    <li class="vh-card" data-reveal>
+                        <span class="vh-card__label">Worth</span>
+                        <span class="disp vh-card__value">{{ $rp($tier['value']) }}</span>
+                        <span class="vh-card__price">{{ $rp($tier['price']) }}</span>
+                        <span class="vh-card__meta">Save {{ $rp($tier['value'] - $tier['price']) }} · usable from {{ $tier['wait_days'] }} days after purchase</span>
+                        <a href="{{ route('vouchers', ['voucher' => $key]) }}" class="pill vh-card__cta" aria-label="Buy the voucher worth {{ $rp($tier['value']) }}">Buy voucher →</a>
+                    </li>
+                @endforeach
+            </ol>
+            <p class="vh-quote">Need a project now? <a href="{{ route('start') }}">Get a quote →</a></p>
         </div>
     </section>
 

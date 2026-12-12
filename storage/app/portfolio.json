@@ -26,8 +26,8 @@
     "price_note": "Projects start from",
     "actions": [
       {
-        "label": "Stalk the services",
-        "href": "#services"
+        "label": "Stalk the cases",
+        "href": "#cases"
       },
       {
         "label": "Create something cool",

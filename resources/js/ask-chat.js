@@ -291,7 +291,7 @@ export function initAskChat() {
             'You get the scope, timeline and price in writing first. Nothing is paid until you agree.',
         ];
         flow(lines, [
-            { label: 'See services & pricing', href: '/#services' },
+            { label: 'Get a quote', href: '/start' },
             ...backOptions(),
         ]);
     }
