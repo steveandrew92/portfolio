@@ -148,4 +148,35 @@
             </div>
         </div>
     </section>
+    @php
+        $askConfig = [
+            'endpoint' => route('consult.store'),
+            'checkout' => route('checkout'),
+            'profile' => [
+                'name' => $data['profile']['name'],
+                'email' => $data['profile']['email'],
+                'whatsapp' => $data['profile']['whatsapp'],
+            ],
+            'services' => collect($services['items'])->map(fn ($s) => ['name' => $s['name'], 'slug' => $s['slug'], 'price' => (int) $s['price'], 'summary' => $s['summary']])->values(),
+            'cases' => collect($cases['items'])->map(fn ($c) => ['title' => $c['title'], 'role' => $c['role'], 'summary' => $c['summary']])->values(),
+            'steps' => collect($process['steps'])->map(fn ($st) => ['title' => $st['title'], 'text' => $st['text']])->values(),
+        ];
+    @endphp
+    <button type="button" class="ask-fab" data-ask-open aria-controls="ask" aria-expanded="false">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span>Ask me anything</span>
+    </button>
+    <section class="ask" id="ask" role="dialog" aria-labelledby="ask-title" hidden data-ask data-config='@json($askConfig)'>
+        <header class="ask__head">
+            <span class="brand__mark" aria-hidden="true"></span>
+            <div class="ask__who">
+                <p class="ask__title" id="ask-title">Stevent's assistant</p>
+                <p class="ask__status"><span class="ask__dot" aria-hidden="true"></span>Online</p>
+            </div>
+            <button type="button" class="ask__icon" data-ask-restart aria-label="Start over">↺</button>
+            <button type="button" class="ask__icon" data-ask-close aria-label="Close">✕</button>
+        </header>
+        <div class="ask__log" data-ask-log aria-live="polite"></div>
+        <div class="ask__input" data-ask-input></div>
+    </section>
 @endsection
