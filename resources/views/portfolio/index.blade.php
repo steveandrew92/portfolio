@@ -159,7 +159,7 @@
                 <p class="eyebrow">Service vouchers</p>
                 <h2 class="disp sec-head__title" id="vouchers-title" data-reveal>Vouchers<sup class="sec-head__count">({{ str_pad((string) count($voucherTiers), 2, '0', STR_PAD_LEFT) }})</sup></h2>
                 <div class="sec-head__meta">
-                    <p>Planning a project for later? Buy credit now for less than it is worth, then use it on any invoice once the scope is agreed. Paid securely through Duitku.</p>
+                    <p>Pay less now, use it on a project later. Paid through Duitku.</p>
                 </div>
             </header>
             <ol class="vh-grid">

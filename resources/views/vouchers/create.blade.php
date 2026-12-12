@@ -10,7 +10,7 @@
     <section class="checkout__main" aria-labelledby="vouchers-title">
         <p class="eyebrow">Plan ahead, pay less</p>
         <h1 class="disp checkout__title" id="vouchers-title">Vouchers.</h1>
-        <p>Buy credit now for a project later. Each voucher is worth more than you pay for it, and you use it on an invoice once we have agreed the scope.</p>
+        <p>Pay less now, use it on a project later.</p>
 
         @if(session('voucher_error'))
             <p class="alert" role="alert">{{ session('voucher_error') }}</p>
@@ -31,7 +31,7 @@
                             <span>
                                 <span class="voucher-card__value">Worth {{ $rp($tier['value']) }}</span>
                                 <span class="voucher-card__price">{{ $rp($tier['price']) }}</span>
-                                <span class="voucher-card__meta">Save {{ $rp($tier['value'] - $tier['price']) }} · usable from {{ $tier['wait_days'] }} days after purchase, for {{ $validMonths }} months</span>
+                                <span class="voucher-card__meta">Save {{ $rp($tier['value'] - $tier['price']) }} · usable from {{ $tier['wait_days'] }} days after purchase</span>
                             </span>
                         </label>
                     @endforeach
@@ -40,10 +40,8 @@
             </fieldset>
 
             <ul class="voucher-rules">
-                <li>Use it on an invoice for any of my services, once we have agreed the scope in writing.</li>
-                <li>One voucher per payment. If the invoice is bigger, you pay the rest.</li>
-                <li>If the voucher is worth more than the invoice, the rest is forfeited. You are warned before it is used.</li>
-                <li>It can't be refunded or exchanged for cash, and it expires {{ $validMonths }} months after purchase.</li>
+                <li>One voucher per invoice. Any value left over is forfeited.</li>
+                <li>Valid {{ $validMonths }} months. No refunds or cash.</li>
             </ul>
 
             <fieldset class="q-step">
@@ -62,7 +60,7 @@
                 <legend>Before you pay</legend>
                 <label class="check">
                     <input type="checkbox" name="agree" value="1" @checked(old('agree')) required>
-                    <span>I have read and accept the <a href="{{ route('terms') }}#s3" target="_blank">Terms of service</a> and the <a href="{{ route('refund') }}" target="_blank">Refund policy</a>, including the voucher rules above.</span>
+                    <span>I accept the <a href="{{ route('terms') }}#s3" target="_blank">Terms</a> and <a href="{{ route('refund') }}" target="_blank">Refund policy</a>.</span>
                 </label>
                 @error('agree')<p class="error">{{ $message }}</p>@enderror
             </fieldset>
@@ -75,7 +73,7 @@
         <div class="summary__row" style="color: var(--muted-on-navy)"><span>Currency</span><span>IDR</span></div>
         <div class="summary__total"><span>Total</span><span class="disp" data-summary-price>{{ $rp($current['price']) }}</span></div>
         <button type="submit" form="voucher-form" class="pill pill--light">Pay with Duitku</button>
-        <p class="summary__note">Your voucher code shows on screen once Duitku confirms the payment. You choose a payment method on the Duitku page.</p>
+        <p class="summary__note">Your code appears right after payment.</p>
     </aside>
 </div>
 @endsection
