@@ -4,6 +4,7 @@
     $hero = $data['hero'];
     $services = $data['services'];
     $cases = $data['cases'];
+    $hood = $data['under_the_hood'] ?? [];
     $process = $data['process'];
     $cta = $data['cta'];
     $from = collect($services['items'])->min('price');
@@ -88,6 +89,34 @@
         </div>
     </section>
 
+    @if(!empty($hood['items']))
+    <section class="section" id="under-the-hood" aria-labelledby="hood-title">
+        <div class="wrap">
+            <header class="sec-head">
+                <p class="eyebrow">{{ $hood['eyebrow'] }}</p>
+                <h2 class="disp sec-head__title" id="hood-title" data-reveal>{{ $hood['title'] }}<sup class="sec-head__count">({{ str_pad((string) count($hood['items']), 2, '0', STR_PAD_LEFT) }})</sup></h2>
+                @if(!empty($hood['lead']))
+                    <div class="sec-head__meta"><p>{{ $hood['lead'] }}</p></div>
+                @endif
+            </header>
+            <ol class="hood-grid">
+                @foreach($hood['items'] as $i => $item)
+                    <li class="hood-card" data-reveal>
+                        <span class="hood-card__no">{{ str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT) }}</span>
+                        <h3 class="hood-card__title">{{ $item['title'] }}</h3>
+                        <p class="hood-card__worry">{{ $item['worry'] }}</p>
+                        <p class="hood-card__built">{{ $item['built'] }}</p>
+                        <p class="hood-card__result"><span aria-hidden="true">→</span> {{ $item['result'] }}</p>
+                        @if(!empty($item['proof']))
+                            <p class="hood-card__proof">Shipped on {{ $item['proof'] }}</p>
+                        @endif
+                    </li>
+                @endforeach
+            </ol>
+        </div>
+    </section>
+    @endif
+
     <section class="section" id="cases" aria-labelledby="cases-title">
         <div class="wrap">
             <header class="sec-head">
@@ -96,9 +125,9 @@
             </header>
             <ol class="case-list">
                 @foreach($cases['items'] as $case)
-                    <li class="case-row" data-reveal>
+                    <li class="case-row{{ !empty($case['featured']) ? ' case-row--featured' : '' }}" data-reveal>
                         <div class="case-row__info">
-                            <p class="case-row__meta"><span>{{ $case['year'] }}</span><span>{{ $case['role'] }}</span></p>
+                            <p class="case-row__meta">@if(!empty($case['featured']))<span class="case-row__badge">Featured</span>@endif<span>{{ $case['year'] }}</span><span>{{ $case['role'] }}</span></p>
                             <h3 class="disp case-row__title">
                                 @if(!empty($case['link']))
                                     <a href="{{ $case['link'] }}" target="_blank" rel="noopener">{{ $case['title'] }} <span aria-hidden="true">↗</span></a>
@@ -122,48 +151,33 @@
                         </div>
                         @if(!empty($case['cover']))
                             <a class="case-row__shot" href="{{ $case['link'] ?? '#' }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-                                <img src="{{ $case['cover'] }}" alt="" width="960" height="600" loading="lazy" decoding="async">
+                                <img src="{{ $case['cover'] }}" alt="" width="1920" height="1320" loading="lazy" decoding="async">
                             </a>
                         @endif
                     </li>
                 @endforeach
             </ol>
-            <div class="svc-vouchers" id="vouchers" data-reveal>
-                <p><strong>Planning a project for later?</strong> Buy a service voucher now and pay less: worth Rp 1.000.000 for Rp 950.000, Rp 5.000.000 for Rp 4.850.000, or Rp 10.000.000 for Rp 9.700.000.</p>
-                <a href="{{ route('vouchers') }}" class="pill pill--ghost">See vouchers →</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="cases" aria-labelledby="cases-title">
-        <div class="wrap">
-            <header class="sec-head">
-                <p class="eyebrow">{{ $cases['eyebrow'] }}</p>
-                <h2 class="disp sec-head__title" id="cases-title" data-reveal>{{ $cases['title'] }}<sup class="sec-head__count">({{ str_pad((string) count($cases['items']), 2, '0', STR_PAD_LEFT) }})</sup></h2>
-            </header>
-            <ol class="case-list">
-                @foreach($cases['items'] as $case)
-                    <li class="case-row" data-reveal>
-                        <span class="case-row__year">{{ $case['year'] }}</span>
-                        <h3 class="disp case-row__title">
-                            @if(!empty($case['link']))
-                                <a href="{{ $case['link'] }}" style="text-decoration:none">{{ $case['title'] }} <span aria-hidden="true">↗</span></a>
-                            @else
-                                {{ $case['title'] }}
-                            @endif
-                        </h3>
-                        <div class="case-row__body">
-                            <span class="case-row__role">{{ $case['role'] }}</span>
-                            <p>{{ $case['summary'] }}</p>
-                            <ul class="tags">
-                                @foreach($case['stack'] as $tech)
-                                    <li>{{ $tech }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    </li>
-                @endforeach
-            </ol>
+            @php
+                $brands = collect($cases['items'])->filter(fn ($c) => ! empty($c['link']));
+            @endphp
+            @if($brands->isNotEmpty())
+                <div class="brand-strip" data-reveal>
+                    <p class="eyebrow">Built for</p>
+                    <ul class="brand-strip__list">
+                        @foreach($brands as $brand)
+                            <li>
+                                <a href="{{ $brand['link'] }}" target="_blank" rel="noopener" aria-label="{{ $brand['title'] }}">
+                                    @if(!empty($brand['logo']))
+                                        <img src="{{ $brand['logo'] }}" alt="{{ $brand['title'] }}" loading="lazy" decoding="async">
+                                    @else
+                                        <span class="disp">{{ $brand['title'] }}</span>
+                                    @endif
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
         </div>
     </section>
 

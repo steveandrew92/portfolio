@@ -1,46 +1,82 @@
 {
     "items": [
         {
+            "slug": "gritmind",
+            "title": "GritMind Race",
+            "year": "2026",
+            "featured": true,
+            "role": "Product engineer · Web, apps and race-day system",
+            "summary": "A hybrid race of running, workouts and brain games, run on one system built end to end: registration and e-tickets, RFID timing on desktop trackers, brain games on tablets, and live rankings on every screen. Built for the Jakarta race on 6 Dec 2026.",
+            "stack": [
+                "Laravel",
+                "Flutter",
+                "iOS & Android",
+                "RFID & NFC",
+                "Realtime",
+                "Xendit"
+            ],
+            "link": "https://gritmindrace.com",
+            "cover": "/images/projects/gritmind-preview.webp",
+            "logo": "/images/projects/logo-gritmind.webp",
+            "metrics": [
+                {
+                    "value": "262",
+                    "label": "Teams registered"
+                },
+                {
+                    "value": "4",
+                    "label": "Apps, one system"
+                },
+                {
+                    "value": "477",
+                    "label": "Automated tests"
+                }
+            ]
+        },
+        {
             "slug": "blizanac",
             "title": "Blizanac",
             "year": "2024",
             "role": "Software Developer · System Analyst",
-            "summary": "Storefront and admin: catalog, orders, ops in one place.",
+            "summary": "A skincare brand's store and back office in one: Xendit checkout, live Biteship shipping, batch stock, production, resellers and accounting.",
             "stack": [
-                "Web app",
-                "Admin",
-                "Storefront"
+                "Laravel",
+                "Xendit",
+                "Biteship",
+                "Tailwind"
             ],
             "link": "https://blizanac.id",
-            "cover": "/images/projects/blizanac-store-1.webp",
+            "cover": "/images/projects/blizanac-preview.webp",
             "metrics": [
                 {
-                    "value": "1",
-                    "label": "Storefront"
+                    "value": "FIFO",
+                    "label": "Batch stock"
+                },
+                {
+                    "value": "4",
+                    "label": "Voucher types"
                 },
                 {
                     "value": "1",
-                    "label": "Admin"
-                },
-                {
-                    "value": "1",
-                    "label": "Catalog → order flow"
+                    "label": "Admin for the whole business"
                 }
-            ]
+            ],
+            "logo": "/images/projects/logo-blizanac.webp"
         },
         {
             "slug": "everglow",
             "title": "Everglow",
             "year": "2024 · 2025",
             "role": "Software Developer · Digital Editor",
-            "summary": "RSVP through attendance. Hosts and guests on one flow.",
+            "summary": "Wedding invitations, RSVP and WhatsApp blasts, plus a guest-book tablet app for ushers that keeps working offline at the venue.",
             "stack": [
-                "RSVP",
-                "Event site",
-                "Guest flow"
+                "PHP",
+                "Flutter",
+                "WhatsApp",
+                "Offline-first"
             ],
             "link": "https://everglow-official.my.id",
-            "cover": "/images/projects/everglow-rsvp-1.webp",
+            "cover": "/images/projects/everglow-preview.webp",
             "metrics": [
                 {
                     "value": "35+",
@@ -51,10 +87,11 @@
                     "label": "Guests (est.)"
                 },
                 {
-                    "value": "1",
-                    "label": "Invite → attend flow"
+                    "value": "8",
+                    "label": "Invitation themes"
                 }
-            ]
+            ],
+            "logo": "/images/projects/logo-everglow.webp"
         },
         {
             "slug": "testimo",
@@ -68,7 +105,7 @@
                 "Web"
             ],
             "link": "https://testimoweddingplanner.com/mahia_resort/",
-            "cover": "/images/projects/testimo-mahia-1.webp",
+            "cover": "/images/projects/testimo-preview.webp",
             "metrics": [
                 {
                     "value": "2+",
