@@ -47,9 +47,8 @@
         <div class="wrap">
             <header class="sec-head">
                 <p class="eyebrow">{{ $services['eyebrow'] }}</p>
-                <h2 class="disp sec-head__title" id="services-title" data-reveal>{{ $services['title'] }}</h2>
+                <h2 class="disp sec-head__title" id="services-title" data-reveal>{{ $services['title'] }}<sup class="sec-head__count">({{ str_pad((string) count($services['items']), 2, '0', STR_PAD_LEFT) }})</sup></h2>
                 <div class="sec-head__meta">
-                    <span>({{ str_pad((string) count($services['items']), 2, '0', STR_PAD_LEFT) }})</span>
                     <p>{{ $services['lead'] }}</p>
                 </div>
             </header>
@@ -71,8 +70,7 @@
         <div class="wrap">
             <header class="sec-head">
                 <p class="eyebrow">{{ $cases['eyebrow'] }}</p>
-                <h2 class="disp sec-head__title" id="cases-title" data-reveal>{{ $cases['title'] }}</h2>
-                <div class="sec-head__meta"><span>({{ str_pad((string) count($cases['items']), 2, '0', STR_PAD_LEFT) }})</span></div>
+                <h2 class="disp sec-head__title" id="cases-title" data-reveal>{{ $cases['title'] }}<sup class="sec-head__count">({{ str_pad((string) count($cases['items']), 2, '0', STR_PAD_LEFT) }})</sup></h2>
             </header>
             <ol class="case-list">
                 @foreach($cases['items'] as $case)
