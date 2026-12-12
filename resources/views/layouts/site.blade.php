@@ -36,6 +36,7 @@
                 <a href="{{ route('home') }}#services">Services</a>
                 <a href="{{ route('home') }}#cases">Work</a>
                 <a href="{{ route('home') }}#process">Process</a>
+                <a href="{{ route('vouchers') }}">Vouchers</a>
                 <a href="{{ route('home') }}#contact">Contact</a>
             </nav>
             <a href="{{ route('start') }}" class="nav-cta">Start a project <span aria-hidden="true">↗</span></a>

@@ -1,9 +1,5 @@
 @extends('layouts.site', ['title' => 'Start a project', 'description' => 'Tell me what you want to build. You get the scope, timeline and price in writing before anything is paid.'])
 
-@php
-    $fee = 'Rp '.number_format((int) collect($data['services']['items'])->min('price'), 0, ',', '.');
-@endphp
-
 @section('content')
 <div class="wrap start">
     <header class="start__head">
@@ -16,8 +12,8 @@
             <li><span class="start__num">03</span>Or message on <a href="{{ $data['profile']['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>
         <aside class="start__pay" aria-label="Ways to pay">
-            <p><strong>Scope already agreed?</strong> <a href="{{ route('checkout', $service ? ['service' => $service] : []) }}">Book now and pay the {{ $fee }} starting fee</a> as your project deposit.</p>
-            <p><strong>Got an invoice?</strong> Open the payment link Stevent sent you.</p>
+            <p><strong>Got an invoice?</strong> Open the payment link Stevent sent you. You can use a voucher there.</p>
+            <p><strong>Planning ahead?</strong> <a href="{{ route('vouchers') }}">Buy a service voucher</a> now and pay less later.</p>
         </aside>
     </header>
     <div class="start__chat">

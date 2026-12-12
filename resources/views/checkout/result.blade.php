@@ -10,6 +10,18 @@
         'unknown' => ['Hmm.', 'I could not find that order. If you paid, send me the receipt and I will sort it out.'],
     ][$state];
     $isInvoice = $order && !empty($order['invoice']);
+    $isVoucher = $order && !empty($order['voucher_issued']);
+    if ($isVoucher && $state === 'paid') {
+        $copy[1] = $voucher
+            ? 'Payment received. Here is your voucher code. Save it somewhere safe: you need it to use the voucher.'
+            : 'Payment received. Your voucher code was shown in the browser you bought it from. If you lost it, message me on WhatsApp from the email or number you bought it with.';
+    }
+    if ($isVoucher && in_array($state, ['pending'], true)) {
+        $copy[1] = 'Your payment is still being confirmed. Your voucher code shows here once Duitku confirms it.';
+    }
+    if ($isVoucher && in_array($state, ['failed', 'cancelled'], true)) {
+        $copy[1] = 'The voucher was not paid, so no code was made. You can try again any time.';
+    }
     if ($isInvoice && $state === 'paid') {
         $copy[1] = 'Payment received. Thank you! A receipt from Duitku is on its way to your email.';
     }
@@ -24,10 +36,25 @@
     <h1 class="disp result__title" id="result-title">{{ $copy[0] }}</h1>
     <p>{{ $copy[1] }}</p>
 
+    @if($isVoucher && $state === 'paid' && $voucher && in_array($voucher['status'], ['active', 'redeemed'], true))
+        @php($when = fn ($d) => \Illuminate\Support\Carbon::parse($d)->timezone('Asia/Jakarta')->format('j F Y, H:i').' WIB')
+        <div class="voucher-issued">
+            <p class="eyebrow">Your voucher code</p>
+            <p class="voucher-code">{{ $voucher['code'] }}</p>
+            <p><button type="button" class="link-btn" data-copy data-copy-value="{{ $voucher['code'] }}">Copy code</button></p>
+            <dl>
+                <dt>Worth</dt><dd>{{ $rp($voucher['value']) }}</dd>
+                <dt>Usable from</dt><dd>{{ $when($voucher['usable_from']) }}</dd>
+                <dt>Expires</dt><dd>{{ $when($voucher['expires_at']) }}</dd>
+            </dl>
+            <p class="invoice__fine">Enter the code on an invoice payment page. One voucher per payment, and any value above the invoice is forfeited.</p>
+        </div>
+    @endif
+
     @if($order)
         <dl>
             <dt>Order</dt><dd>{{ $order['order_id'] }}</dd>
-            <dt>{{ $isInvoice ? 'For' : 'Service' }}</dt><dd>{{ $order['product'] }}</dd>
+            <dt>For</dt><dd>{{ $order['product'] }}</dd>
             <dt>Amount</dt><dd>{{ $rp($order['amount']) }}</dd>
             @if(!empty($order['reference']))<dt>Duitku reference</dt><dd>{{ $order['reference'] }}</dd>@endif
         </dl>
@@ -37,7 +64,7 @@
         @if(in_array($state, ['failed', 'cancelled'], true) && $isInvoice)
             <a class="pill" href="{{ route('invoice.show', $order['invoice']) }}">Back to the invoice</a>
         @elseif(in_array($state, ['failed', 'cancelled'], true) && $order)
-            <a class="pill" href="{{ route('checkout', ['service' => $order['service']]) }}">Try again</a>
+            <a class="pill" href="{{ route('vouchers') }}">Try again</a>
         @elseif($state === 'pending' && $order)
             <a class="pill" href="{{ request()->fullUrl() }}">Check again</a>
         @endif

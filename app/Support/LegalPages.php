@@ -29,8 +29,16 @@ class LegalPages
                 'lead' => 'The deal, in plain words. These terms apply to every service ordered from Stevent Andrean through this website, email or an invoice.',
                 'sections' => [
                     ['heading' => 'Who we are', 'paras' => ['Stevent Andrean is a sole proprietorship (usaha perseorangan) registered in Indonesia, NIB 3108260070329, providing website development, web app development, digital editing and system analysis services. "We" means Stevent Andrean; "you" means the client ordering a service.']],
-                    ['heading' => 'What you buy at checkout', 'paras' => ['Each service on this website has a starting price. When you check out, you pay that starting fee for the service you pick. Before any work starts, we confirm the scope, deliverables and timeline with you in writing. If your project needs more than the starting fee covers, we quote the extra in writing first, and you decide whether to go ahead.']],
-                    ['heading' => 'Invoices', 'paras' => ['For work agreed with you directly, we send an invoice with its own payment link. The amount on it is the one we agreed in writing. You pay it through Duitku, and the invoice shows as paid once Duitku confirms the payment.']],
+                    ['heading' => 'Quotes and invoices', 'paras' => ['Each service on this website has a starting price. Before any work starts, we agree the scope, deliverables, timeline and price with you in writing. We then send an invoice with its own payment link. The amount on it is the one we agreed. You pay it through Duitku, and the invoice shows as paid once Duitku confirms the payment.']],
+                    ['heading' => 'Vouchers', 'list' => [
+                        'A service voucher is prepaid credit for our services. You pay less than the voucher is worth: Rp 950.000 for Rp 1.000.000, Rp 4.850.000 for Rp 5.000.000, or Rp 9.700.000 for Rp 10.000.000.',
+                        'A voucher can be used from 3, 7 or 14 days after purchase (for the Rp 1.000.000, Rp 5.000.000 and Rp 10.000.000 vouchers respectively), and expires 12 months after purchase.',
+                        'You use a voucher by entering its code on an invoice payment page. Buying a voucher does not book a start date: we agree the scope and timing first, as for any project.',
+                        'Only one voucher can be used per payment. If the invoice is bigger than the voucher, you pay the rest.',
+                        'If the voucher is worth more than the invoice, the rest of its value is forfeited. The payment page shows how much would be forfeited and asks you to confirm before the voucher is used.',
+                        'A voucher can only be used for our services. It cannot be exchanged for cash.',
+                        'Keep your voucher code safe. Anyone who has the code can use it.',
+                    ]],
                     ['heading' => 'Prices and payment', 'list' => [
                         'All prices are in Indonesian Rupiah (IDR).',
                         'Payments on this website are processed by Duitku. You choose a payment method on the Duitku payment page.',
@@ -51,7 +59,7 @@ class LegalPages
                 'lead' => 'What personal data we collect, why we need it, and what you can ask us to do with it.',
                 'sections' => [
                     ['heading' => 'What we collect', 'list' => [
-                        'Details you enter at checkout or send us: name, email address, phone number and business name.',
+                        'Details you enter when you pay, buy a voucher or send us a brief: name, email address, phone number and business name.',
                         'Project details you share in your brief or during the project.',
                         'Order and payment status needed to issue invoices and keep records.',
                         'Basic technical data from your browser, such as pages visited, used to keep the site working.',
@@ -74,7 +82,9 @@ class LegalPages
                     ['heading' => 'Not refundable', 'list' => [
                         'Work you have accepted as delivered.',
                         'Third-party costs paid on your behalf, such as domains, hosting or paid plugins, once purchased.',
+                        'Voucher value forfeited because the voucher was worth more than the invoice it paid.',
                     ]],
+                    ['heading' => 'Vouchers', 'paras' => ['[TO CONFIRM: whether an unused voucher can be refunded, and until when.] A voucher that has been used counts as payment for that invoice, so the rules above apply to the work it paid for.']],
                     ['heading' => 'How to ask for a refund', 'paras' => ['Email us with your order number and the reason. We reply within 3 business days. Approved refunds are paid in Indonesian Rupiah to the original payment method or to a bank account in your name within 14 business days.']],
                 ],
             ],
