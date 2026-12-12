@@ -19,6 +19,11 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^blizanac/?(.*)$ blizanac/public/index.php [L,QSA]
 
+    # --- Aset statis portfolio (Vite build, gambar, font) ---
+    RewriteRule ^build/(.*)$ portfolio/public/build/$1 [L]
+    RewriteRule ^(images|fonts)/(.*)$ portfolio/public/$1/$2 [L]
+    RewriteRule ^(favicon\.ico|robots\.txt)$ portfolio/public/$1 [L]
+
     # --- File/folder statis di root public_html (jika ada) ---
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
