@@ -125,6 +125,9 @@
                 <h2 class="disp cta-band__title" id="cta-title" data-reveal>{{ $cta['title'] }}</h2>
             </div>
             <div class="cta-band__side">
+                <figure class="portrait cta-band__photo">
+                    <img src="{{ asset('images/portrait.webp') }}" alt="{{ $data['profile']['name'] }}" width="640" height="800" loading="lazy">
+                </figure>
                 <p>{{ $cta['lead'] }}</p>
                 <a href="{{ route('checkout') }}" class="pill">Create something cool →</a>
             </div>
