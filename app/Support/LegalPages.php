@@ -30,6 +30,7 @@ class LegalPages
                 'sections' => [
                     ['heading' => 'Who we are', 'paras' => ['Stevent Andrean is a sole proprietorship (usaha perseorangan) registered in Indonesia, NIB 3108260070329, providing website development, web app development, digital editing and system analysis services. "We" means Stevent Andrean; "you" means the client ordering a service.']],
                     ['heading' => 'What you buy at checkout', 'paras' => ['Each service on this website has a starting price. When you check out, you pay that starting fee for the service you pick. Before any work starts, we confirm the scope, deliverables and timeline with you in writing. If your project needs more than the starting fee covers, we quote the extra in writing first, and you decide whether to go ahead.']],
+                    ['heading' => 'Invoices', 'paras' => ['For work agreed with you directly, we send an invoice with its own payment link. The amount on it is the one we agreed in writing. You pay it through Duitku, and the invoice shows as paid once Duitku confirms the payment.']],
                     ['heading' => 'Prices and payment', 'list' => [
                         'All prices are in Indonesian Rupiah (IDR).',
                         'Payments on this website are processed by Duitku. You choose a payment method on the Duitku payment page.',

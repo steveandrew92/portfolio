@@ -25,10 +25,27 @@ class PagesTest extends TestCase
         $this->get('/refund')->assertOk()->assertSee('Before work starts');
     }
 
-    public function test_checkout_now_sends_visitors_to_the_brief(): void
+    public function test_home_links_each_service_to_checkout(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Book now')
+            ->assertSee(route('checkout', ['service' => 'online-store']), false);
+    }
+
+    public function test_checkout_page_is_public_again(): void
     {
         $this->get('/checkout?service=online-store')
-            ->assertRedirect('/start?service=online-store');
+            ->assertOk()
+            ->assertSee('Rp 1.000.000');
+    }
+
+    public function test_start_page_points_to_checkout_and_invoices(): void
+    {
+        $this->get('/start')
+            ->assertOk()
+            ->assertSee('Book now and pay the Rp 1.000.000 starting fee')
+            ->assertSee('Got an invoice?');
     }
 
     public function test_start_page_opens_the_brief(): void

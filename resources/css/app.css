@@ -293,7 +293,9 @@ main { padding-top: 96px; }
 .svc-row__text { flex: 1 1 300px; min-width: 0; margin: 0; color: var(--muted); transition: color 0.45s; }
 .svc-row:hover .svc-row__text, .svc-row:focus-within .svc-row__text { color: var(--muted-on-navy); }
 .svc-row__price { flex: 0 0 auto; font-weight: 500; white-space: nowrap; }
-.svc-row__cta { margin-left: auto; }
+.svc-row__ctas { margin-left: auto; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.svc-row__cta { margin-left: 0; }
+.svc-row__book { position: relative; color: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 .svc-row:hover .pill--ghost { color: var(--navy); background: var(--paper); border-color: var(--paper); }
 
 /* Cases */
@@ -824,3 +826,35 @@ main { padding-top: 96px; }
     .ask.ask--inline { inset: auto; height: 80dvh; transform: none; }
     html.ask-open, html.ask-open body { overflow: auto; }
 }
+
+/* ---------- Admin: client invoices ---------- */
+.admin { padding-block: 64px 120px; }
+.admin--narrow { max-width: 520px; }
+.admin__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.admin__title { margin: 12px 0 32px; font-size: clamp(72px, 10vw, 140px); }
+.admin__h2 { font-size: 20px; font-weight: 500; margin: 48px 0 16px; }
+.admin__form { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.admin__form .field-row { width: 100%; }
+.admin__wide { flex-basis: 420px; }
+.admin__created { border: 1px solid var(--navy); padding: 18px 20px; margin-bottom: 8px; }
+.admin__created p { margin: 0 0 12px; }
+.admin__link { display: flex; gap: 10px; flex-wrap: wrap; }
+.admin__link input { flex: 1 1 320px; min-width: 0; padding: 10px 12px; border: 1px solid var(--muted); background: transparent; font: inherit; }
+.admin__empty { color: var(--muted); }
+.admin__table-wrap { overflow-x: auto; }
+.admin__table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.admin__table th { text-align: left; font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--navy); padding: 10px 12px 10px 0; }
+.admin__table td { border-bottom: 1px solid rgba(11, 42, 58, .15); padding: 14px 12px 14px 0; vertical-align: top; }
+.admin__table small { color: var(--muted); }
+.admin__actions { display: flex; gap: 14px; white-space: nowrap; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--navy); text-decoration: underline; cursor: pointer; }
+.badge { display: inline-block; padding: 2px 10px; border: 1px solid currentColor; font-size: 13px; }
+.badge--paid { background: var(--navy); color: var(--paper); border-color: var(--navy); }
+.badge--unpaid { color: var(--navy); }
+.badge--cancelled { color: var(--muted); }
+.invoice__amount { font-weight: 500; }
+.invoice__fine { margin-top: 28px; font-size: 14px; color: var(--muted); }
+.invoice__fine a { color: inherit; }
+.start__pay { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(11, 42, 58, .2); display: grid; gap: 10px; font-size: 15px; max-width: 38ch; }
+.start__pay p { margin: 0; }
+.start__pay a { color: inherit; text-underline-offset: 3px; }

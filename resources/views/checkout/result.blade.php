@@ -9,6 +9,13 @@
         'cancelled' => ['Cancelled.', 'You left the payment page before paying. Your order is saved, so you can try again any time.'],
         'unknown' => ['Hmm.', 'I could not find that order. If you paid, send me the receipt and I will sort it out.'],
     ][$state];
+    $isInvoice = $order && !empty($order['invoice']);
+    if ($isInvoice && $state === 'paid') {
+        $copy[1] = 'Payment received. Thank you! A receipt from Duitku is on its way to your email.';
+    }
+    if ($isInvoice && $state === 'cancelled') {
+        $copy[1] = 'You left the payment page before paying. Your invoice is still open, so you can pay any time from its link.';
+    }
 @endphp
 
 @section('content')
@@ -20,14 +27,16 @@
     @if($order)
         <dl>
             <dt>Order</dt><dd>{{ $order['order_id'] }}</dd>
-            <dt>Service</dt><dd>{{ $order['product'] }}</dd>
+            <dt>{{ $isInvoice ? 'For' : 'Service' }}</dt><dd>{{ $order['product'] }}</dd>
             <dt>Amount</dt><dd>{{ $rp($order['amount']) }}</dd>
             @if(!empty($order['reference']))<dt>Duitku reference</dt><dd>{{ $order['reference'] }}</dd>@endif
         </dl>
     @endif
 
     <div style="display:flex;flex-wrap:wrap;gap:12px">
-        @if(in_array($state, ['failed', 'cancelled'], true) && $order)
+        @if(in_array($state, ['failed', 'cancelled'], true) && $isInvoice)
+            <a class="pill" href="{{ route('invoice.show', $order['invoice']) }}">Back to the invoice</a>
+        @elseif(in_array($state, ['failed', 'cancelled'], true) && $order)
             <a class="pill" href="{{ route('checkout', ['service' => $order['service']]) }}">Try again</a>
         @elseif($state === 'pending' && $order)
             <a class="pill" href="{{ request()->fullUrl() }}">Check again</a>

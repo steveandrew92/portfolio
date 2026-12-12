@@ -65,7 +65,7 @@
                 <p class="eyebrow">{{ $services['eyebrow'] }}</p>
                 <h2 class="disp sec-head__title" id="services-title" data-reveal>{{ $services['title'] }}<sup class="sec-head__count">({{ str_pad((string) count($services['items']), 2, '0', STR_PAD_LEFT) }})</sup></h2>
                 <div class="sec-head__meta">
-                    <p>Pick a starting point. The final price follows the scope, and you get it in writing before any work starts.</p>
+                    <p>Pick a starting point. Book now and the starting fee is your deposit, or get a quote first. The final price follows the scope, in writing before any work starts.</p>
                 </div>
             </header>
             <ol class="svc-list">
@@ -75,7 +75,10 @@
                         <h3 class="disp svc-row__name">{{ $item['name'] }}</h3>
                         <p class="svc-row__text">{{ $item['summary'] }}</p>
                         <span class="svc-row__price">From {{ $rp($item['price']) }}</span>
-                        <a href="{{ route('start', ['service' => $item['slug']]) }}" class="pill pill--ghost svc-row__cta" aria-label="Get a quote for {{ $item['name'] }}">Get a quote →</a>
+                        <span class="svc-row__ctas">
+                            <a href="{{ route('checkout', ['service' => $item['slug']]) }}" class="svc-row__book" aria-label="Book {{ $item['name'] }} and pay the starting fee">Book now</a>
+                            <a href="{{ route('start', ['service' => $item['slug']]) }}" class="pill pill--ghost svc-row__cta" aria-label="Get a quote for {{ $item['name'] }}">Get a quote →</a>
+                        </span>
                     </li>
                 @endforeach
             </ol>
