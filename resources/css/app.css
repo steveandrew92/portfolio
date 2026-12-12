@@ -444,12 +444,14 @@ a { color: inherit; }
 .result dt { color: var(--muted); }
 .result dd { margin: 0; }
 
-.doc { display: flex; flex-wrap: wrap; gap: 48px; padding-block: 24px 110px; }
-.doc__toc { flex: 0 1 240px; align-self: flex-start; position: sticky; top: 96px; }
+.doc { display: grid; grid-template-columns: 240px minmax(0, 760px); grid-template-areas: 'toc head' 'toc body'; column-gap: 48px; padding-block: 24px 110px; }
+.doc__head { grid-area: head; }
+.doc__lead { font-size: 19px; margin: 0 0 8px; }
+.doc__toc { grid-area: toc; align-self: start; position: sticky; top: 96px; }
+.doc__body { grid-area: body; }
 .doc__toc ol { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
 .doc__toc a { text-decoration: none; }
 .doc__toc a:hover { text-decoration: underline; }
-.doc__body { flex: 1 1 560px; min-width: 0; max-width: 760px; }
 .doc__title { margin: 12px 0 16px; font-size: clamp(96px, 12vw, 160px); }
 .doc__updated { color: var(--muted); margin: 0 0 40px; }
 .doc__sec { border-top: 1px solid var(--line); padding-block: 28px; scroll-margin-top: 96px; }
@@ -575,4 +577,25 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
     .hero-scroll__wheel, .status__dot { animation: none; }
+}
+@media (min-width: 721px) and (max-width: 1024px) {
+    .site-header__inner { flex-wrap: nowrap; gap: 16px 20px; }
+    .site-nav { flex-wrap: nowrap; gap: 6px 18px; }
+    .site-nav a { font-size: 11px; white-space: nowrap; }
+}
+/* Chat button stays visible over the navy sections. */
+.ask-fab { outline: 1px solid rgba(244, 244, 242, 0.35); outline-offset: -1px; }
+@media (max-width: 560px) {
+    .ask-fab { padding: 6px; }
+    .ask-fab > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .ask-fab .brand__mark { width: 44px; height: 44px; }
+}
+@media (max-width: 900px) {
+    .doc { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'toc' 'body'; }
+    .doc__toc { position: static; margin-bottom: 32px; padding: 20px; border: 1px solid var(--line); background: var(--white); }
+    .doc__toc ol { font-size: 14px; gap: 6px; }
+    .summary { flex-basis: 100%; }
+}
+@media (min-width: 560px) and (max-width: 900px) {
+    .doc__toc ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
 }

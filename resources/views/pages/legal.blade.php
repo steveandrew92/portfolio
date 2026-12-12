@@ -2,6 +2,12 @@
 
 @section('content')
 <div class="wrap doc">
+    <header class="doc__head">
+        <p class="eyebrow">Legal</p>
+        <h1 class="disp doc__title">{{ $doc['title'] }}</h1>
+        <p class="doc__lead">{{ $doc['lead'] }}</p>
+        <p class="doc__updated">Last updated {{ $updated }}</p>
+    </header>
     <nav class="doc__toc" aria-label="On this page">
         <p class="eyebrow">Contents</p>
         <ol>
@@ -12,10 +18,6 @@
         </ol>
     </nav>
     <article class="doc__body">
-        <p class="eyebrow">Legal</p>
-        <h1 class="disp doc__title">{{ $doc['title'] }}</h1>
-        <p style="font-size:19px;margin:0 0 8px">{{ $doc['lead'] }}</p>
-        <p class="doc__updated">Last updated {{ $updated }}</p>
 
         @foreach($doc['sections'] as $i => $section)
             <section class="doc__sec" id="s{{ $i + 1 }}">
