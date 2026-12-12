@@ -47,7 +47,7 @@
     --cut: polygon(0 0, 100% 0, 100% calc(100% - var(--cut-size, 40px)), calc(100% - var(--cut-size, 40px)) 100%, 0 100%);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 body {
     margin: 0;
     background: var(--paper);
@@ -315,7 +315,15 @@ a { color: inherit; }
 .no-js [data-reveal] { opacity: 1; transform: none; }
 
 @media (max-width: 720px) {
-    .site-nav { order: 3; flex-basis: 100%; margin-left: 0; }
+    html { scroll-padding-top: 112px; }
+    .site-header__inner { gap: 4px 16px; padding-block: 12px 0; }
+    .site-nav {
+        order: 3; flex-basis: 100%; margin-left: 0;
+        flex-wrap: nowrap; gap: 22px; overflow-x: auto; scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+    .site-nav::-webkit-scrollbar { display: none; }
+    .site-nav a { flex: 0 0 auto; font-size: 11px; padding-block: 10px; }
     .site-header .pill { margin-left: auto; }
     .summary { position: static; }
     .doc__toc { position: static; }
