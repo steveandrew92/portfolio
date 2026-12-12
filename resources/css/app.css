@@ -345,7 +345,7 @@ a { color: inherit; }
     .contact-x__photo { width: 1.3em; }
     .contact-x__foot { grid-template-columns: 1fr; }
     .contact-x__mail-addr { font-size: 17px; overflow-wrap: normal; }
-    .contact-x__badge { width: 112px; justify-self: end; margin-top: -8px; }
+    .contact-x__badge { width: 112px; justify-self: start; margin-top: 8px; }
     .contact-x__badge text { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
