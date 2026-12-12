@@ -7,37 +7,48 @@ const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matc
 const rupiah = (n) => 'Rp ' + Number(n).toLocaleString('id-ID');
 
 // Each project type: the questions asked for it, in order. Every question records one answer.
+// multi: true lets the visitor pick several options; `only` marks an option that clears the others.
 const PROJECT_TYPES = {
     'Company profile': [
-        { q: 'Pages', say: 'How many pages do you have in mind?', options: ['1–3 pages', '4–7 pages', '8 or more', 'Not sure yet'] },
-        { q: 'Content', say: 'Is your content ready? Text, photos, logo.', options: ['Yes, all of it', 'Some of it', 'I need help with it'] },
-        { q: 'Current website', say: 'Do you already have a website?', options: ['No, this is the first', 'Yes, it needs a redo', 'Yes, keep it and add to it'] },
+        { q: 'Main goal', say: 'What should the site do for you first?', options: ['Win trust with clients', 'Bring in leads (forms, WhatsApp)', 'Get found on Google', 'Support a launch or campaign'] },
+        { q: 'Sections', say: 'Which parts do you need? Pick all that apply.', multi: true, options: ['Company & services pages', 'Portfolio or projects', 'Blog or news', 'Careers', 'Booking or inquiry form'] },
+        { q: 'Languages', say: 'Which languages?', options: ['Indonesian', 'English', 'Both'] },
+        { q: 'Updates', say: 'Who updates the site after launch?', options: ['My team, with an admin panel', 'Stevent, on request', 'It rarely changes'] },
     ],
     'Online store': [
-        { q: 'Products', say: 'Roughly how many products will you sell?', options: ['Under 20', '20–100', '100–500', 'More than 500'] },
-        { q: 'Payments', say: 'How should customers pay?', options: ['Online payment gateway', 'Bank transfer', 'Both', 'Not sure yet'] },
-        { q: 'Shipping', say: 'Should shipping costs be calculated at checkout?', options: ['Yes', 'No, I deliver myself', 'Not sure yet'] },
-        { q: 'Selling today', say: 'Where do you sell today?', options: ['Chat (WhatsApp, IG)', 'Marketplaces', 'Offline only', 'Not selling yet'] },
+        { q: 'Catalogue', say: 'How big is the catalogue, and do products have variants (size, colour)?', options: ['Under 50, no variants', 'Under 50, with variants', '50–500 products', 'More than 500'] },
+        { q: 'Stock', say: 'How should stock be tracked?', options: ['A simple count per product', 'Batches or expiry dates', 'Several warehouses or stores', 'Made to order, no stock'] },
+        { q: 'Payments', say: 'How will customers pay? Pick all that apply.', multi: true, options: ['Virtual account, e-wallet, QRIS', 'Credit card', 'Manual bank transfer', 'Cash on delivery'] },
+        { q: 'Shipping', say: 'How do orders get delivered?', options: ['Courier rates and tracking at checkout', 'Flat shipping fee', 'Our own delivery', 'Digital products, no shipping'] },
+        { q: 'Other channels', say: 'Does it need to stay in sync with other places you sell? Pick all that apply.', multi: true, options: ['Shopee, Tokopedia or other marketplaces', 'A physical store or POS', 'Orders by WhatsApp or Instagram', 'No, web store only'], only: 'No, web store only' },
+        { q: 'Extras', say: 'Anything beyond a cart and checkout? Pick all that apply.', multi: true, options: ['Vouchers and promos', 'Member accounts and points', 'Reseller or wholesale prices', 'Order updates by WhatsApp or email', 'None of these'], only: 'None of these' },
     ],
     'Custom web app': [
-        { q: 'Manage', say: 'What should the app help you manage?', options: ['Stock & inventory', 'Orders & sales', 'Bookings & schedules', 'Reports & dashboards', 'Something else'] },
-        { q: 'Users', say: 'Who will use it?', options: ['Just me', 'My team (2–10)', 'A larger team', 'My customers too'] },
-        { q: 'Today', say: 'How do you handle it today?', options: ['Spreadsheets', 'Paper or chat', 'Another app', 'Nothing yet'] },
+        { q: 'Core job', say: 'What is the core job of the app?', options: ['Run operations (stock, orders)', 'Bookings and scheduling', 'A portal for our customers', 'Dashboards and reports', 'Something else'] },
+        { q: 'Roles', say: 'How many kinds of users, each with different access?', options: ['One, everyone sees the same', '2–3 roles (e.g. owner, admin, staff)', '4 or more, or access per branch', 'Plus outside users who sign up'] },
+        { q: 'Users', say: 'Roughly how many people will use it?', options: ['Under 10', '10–100', '100–1,000', 'More than 1,000'] },
+        { q: 'Integrations', say: 'What should it connect to? Pick all that apply.', multi: true, options: ['Payment gateway', 'WhatsApp or email alerts', 'Accounting or ERP', 'Shipping couriers', 'Devices (scanner, printer, RFID)', 'Nothing yet'], only: 'Nothing yet' },
+        { q: 'Where it runs', say: 'Where will people use it?', options: ['Desktop browser', 'Phone browser too', 'Also as a mobile app', 'On tablets or kiosks'] },
+        { q: 'Offline', say: 'Does it need to work without internet?', options: ['Yes, fully offline and syncs later', 'Signal is spotty at times', 'No, always online'] },
     ],
-    'System analysis': [
-        { q: 'Deliverable', say: 'What do you need from the analysis?', options: ['Process maps', 'Database design', 'A full system spec', 'Not sure yet'] },
-        { q: 'System', say: 'Is it for a new system or an existing one?', options: ['New system', 'Existing system', 'Both'] },
-    ],
-    'Fixes & care': [
-        { q: 'Problem', say: "What's going on with your site?", options: ['Something is broken', "It's slow", 'Needs updates or changes', 'I want ongoing care'] },
-        { q: 'Built with', say: 'What is it built with?', options: ['WordPress', 'Laravel / PHP', 'Something else', "I don't know"] },
-        { q: 'Urgency', say: 'How urgent is it?', options: ['The site is down', 'This week', 'This month', 'No rush'] },
+    'Mobile app': [
+        { q: 'Platforms', say: 'Which platforms?', options: ['iOS and Android', 'Android only', 'iOS only', 'Not sure yet'] },
+        { q: 'App for', say: 'Who is the app for?', options: ['Customers (orders, bookings)', 'Staff or field teams', 'Members or event participants', 'A companion to our existing system'] },
+        { q: 'Sign-in', say: 'How should people sign in?', options: ['Email and password', 'Google or Apple', 'Phone number with OTP', 'No sign-in'] },
+        { q: 'Device features', say: 'Which phone features does it need? Pick all that apply.', multi: true, options: ['Push notifications', 'Works offline', 'Camera or QR scanning', 'Location or maps', 'Bluetooth, NFC or RFID', 'In-app payments', 'None of these'], only: 'None of these' },
+        { q: 'Back office', say: 'What runs behind the app?', options: ['Build a new admin panel', 'Connect to our existing system', 'Not sure yet'] },
+        { q: 'Store accounts', say: 'Do you have App Store and Google Play developer accounts?', options: ['Yes, both', 'One of them', 'No, need help setting up'] },
     ],
 };
 
+// Asked after the type questions. onlyFor limits a question to some project types.
 const SHARED_QUESTIONS = [
-    { q: 'Timeline', say: 'When would you like it live?', options: ['Within 2 weeks', 'Within a month', 'In 2–3 months', 'Flexible'], skipFor: ['Fixes & care'] },
-    { q: 'Budget', say: 'And a rough budget?', options: ['Rp 1–3 million', 'Rp 3–7 million', 'Rp 7–15 million', 'Above Rp 15 million', 'Not sure yet'] },
+    { q: 'Existing system', say: 'Is there anything to replace or bring over?', options: ['Starting fresh', 'Data in spreadsheets to import', 'An old site or app to replace', 'A live system to connect to'] },
+    { q: 'Design', say: 'Where does the design stand?', options: ['Designs ready (Figma or similar)', 'Brand guide, no screens yet', 'Logo only', 'Need branding too'] },
+    { q: 'Content', say: 'Is the content ready? Copy, photos, product data.', options: ['Ready', 'Partly ready', 'Need help writing it'], onlyFor: ['Company profile', 'Online store'] },
+    { q: 'Domain & hosting', say: 'Domain and hosting?', options: ['Have both', 'Domain only', 'Need both', 'Not sure'] },
+    { q: 'Deadline', say: 'Is there a date it must be live by?', options: ['Yes, a fixed date (launch, event)', 'Within a month', 'In 1–3 months', 'Flexible'] },
+    { q: 'Budget', say: 'And a budget range?', options: ['Under Rp 5 million', 'Rp 5–15 million', 'Rp 15–50 million', 'Above Rp 50 million', 'Not sure yet'] },
 ];
 
 const NOT_SURE = {
@@ -46,7 +57,7 @@ const NOT_SURE = {
         { label: 'Look professional online', type: 'Company profile' },
         { label: 'Sell online', type: 'Online store' },
         { label: 'Organize how we work', type: 'Custom web app' },
-        { label: 'Fix my current site', type: 'Fixes & care' },
+        { label: 'Reach customers on their phones', type: 'Mobile app' },
     ],
 };
 
@@ -213,7 +224,7 @@ export function initAskChat() {
         box.innerHTML = `<span class="ask__hello-mark" aria-hidden="true"></span>
             <p class="ask__hello-eyebrow">Stevent's assistant</p>
             <p class="ask__hello-title">Hi there. What can I help you with?</p>
-            <p class="ask__hello-text">Pick a question below. Most answers take a few seconds, a project brief about a minute.</p>`;
+            <p class="ask__hello-text">Pick a question below. Most answers take a few seconds, a project brief about two minutes.</p>`;
         log.append(box);
     }
 
@@ -241,7 +252,7 @@ export function initAskChat() {
 
     function mainOptions() {
         return [
-            { label: 'Start a project', hint: 'Scope it in a minute', icon: 'spark', run: projectStart, primary: true },
+            { label: 'Start a project', hint: 'Scope it in two minutes', icon: 'spark', run: projectStart, primary: true },
             { label: 'Show me your work', hint: 'Recent cases', icon: 'grid', run: work },
             { label: 'What does it cost?', hint: 'Prices & payment', icon: 'tag', run: pricing },
             { label: 'How do you work?', hint: 'Four simple steps', icon: 'steps', run: process },
@@ -265,7 +276,7 @@ export function initAskChat() {
         if (picked && PROJECT_TYPES[picked.name]) {
             brief = { type: null, answers: [] };
             me(picked.name);
-            pickType(picked.name, `Great, let's scope your ${picked.name.toLowerCase()}. It takes about a minute.`);
+            pickType(picked.name, `Great, let's scope your ${picked.name.toLowerCase()}. It takes about two minutes.`);
             return;
         }
         projectStart();
@@ -331,7 +342,7 @@ export function initAskChat() {
         brief = { type: null, answers: [] };
         progress(0, 1);
         const types = Object.keys(PROJECT_TYPES);
-        flow(["Great, let's scope it together. It takes about a minute.", 'What are we building?'], [
+        flow(["Great, let's scope it together. It takes about two minutes.", 'What are we building?'], [
             ...types.map((t) => ({ label: t, run: () => pickType(t) })),
             { label: 'Not sure yet', run: notSure },
         ]);
@@ -355,7 +366,7 @@ export function initAskChat() {
         brief.answers.push({ q: 'Project', a: type });
         const questions = [
             ...PROJECT_TYPES[type],
-            ...SHARED_QUESTIONS.filter((s) => !(s.skipFor || []).includes(type)),
+            ...SHARED_QUESTIONS.filter((s) => !s.onlyFor || s.onlyFor.includes(type)),
         ];
         ask(questions, 0, intro);
     }
@@ -368,16 +379,68 @@ export function initAskChat() {
         }
         const item = questions[index];
         const lines = intro ? [intro, item.say] : [item.say];
+        const next = (answer) => {
+            brief.answers.push({ q: item.q, a: answer.slice(0, 200) });
+            ask(questions, index + 1);
+        };
+        if (item.multi) {
+            multiFlow(lines, item, next);
+            return;
+        }
         flow(
             lines,
             item.options.map((label) => ({
                 label,
-                run: () => {
-                    brief.answers.push({ q: item.q, a: label });
-                    ask(questions, index + 1);
-                },
+                run: () => next(label),
             })),
         );
+    }
+
+    // Pick-all-that-apply: options toggle, then Continue records them as one answer.
+    async function multiFlow(lines, item, next) {
+        const token = run;
+        input.innerHTML = '';
+        const ok = await say(lines, token);
+        if (!ok || token !== run) return;
+        const picked = new Set();
+        const group = document.createElement('div');
+        group.className = 'ask__options ask__options--chips ask__options--multi';
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', 'Pick all that apply');
+        const go = document.createElement('button');
+        go.type = 'button';
+        go.className = 'ask__opt ask__opt--primary ask__opt--go';
+        go.textContent = 'Continue →';
+        go.disabled = true;
+        const buttons = item.options.map((label, i) => {
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'ask__opt ask__opt--toggle';
+            el.setAttribute('aria-pressed', 'false');
+            el.textContent = label;
+            el.style.animationDelay = `${i * 40}ms`;
+            el.addEventListener('click', () => {
+                if (picked.has(label)) picked.delete(label);
+                else {
+                    if (label === item.only) picked.clear();
+                    else picked.delete(item.only);
+                    picked.add(label);
+                }
+                buttons.forEach((b) => b.setAttribute('aria-pressed', String(picked.has(b.textContent))));
+                go.disabled = picked.size === 0;
+            });
+            group.append(el);
+            return el;
+        });
+        go.addEventListener('click', () => {
+            if (!picked.size) return;
+            const answer = item.options.filter((o) => picked.has(o)).join(', ');
+            input.innerHTML = '';
+            me(answer);
+            next(answer);
+        });
+        input.append(group, go);
+        scrollDown();
     }
 
     async function details() {

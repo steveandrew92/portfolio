@@ -74,18 +74,6 @@
         "name": "Custom web app",
         "summary": "Stock, orders and reports, built around how you actually work.",
         "price": 1000000
-      },
-      {
-        "slug": "system-analysis",
-        "name": "System analysis",
-        "summary": "Your process mapped, cut down and written up, ready to build.",
-        "price": 1000000
-      },
-      {
-        "slug": "fixes-and-care",
-        "name": "Fixes & care",
-        "summary": "Bugs squashed, updates shipped, your site kept alive.",
-        "price": 1000000
       }
     ]
   },

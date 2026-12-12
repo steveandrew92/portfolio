@@ -7,7 +7,7 @@
         <h1 class="disp start__title">Got a project?</h1>
         <p class="start__lead">Answer a few quick questions. Stevent replies within one business day with the scope, timeline and price in writing. Nothing is paid until you agree.</p>
         <ul class="start__points">
-            <li><span class="start__num">01</span>About a minute to fill in</li>
+            <li><span class="start__num">01</span>About two minutes to fill in</li>
             <li><span class="start__num">02</span>A written quote, no obligation</li>
             <li><span class="start__num">03</span>Or message on <a href="{{ $data['profile']['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a></li>
         </ul>

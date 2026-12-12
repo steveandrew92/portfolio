@@ -771,6 +771,10 @@ main { padding-top: 96px; }
 .ask__options--chips .ask__opt { border-radius: 999px; }
 .ask__options--list { flex-direction: column; }
 .ask__options--list .ask__opt { width: 100%; }
+.ask__opt--toggle[aria-pressed="true"] { background: rgba(11, 42, 58, 0.08); border-color: var(--navy); font-weight: 500; }
+.ask__opt--toggle[aria-pressed="true"]::before { content: "✓"; font-size: 12px; }
+.ask__opt--go { margin-top: 10px; width: 100%; justify-content: center; }
+.ask__opt--go:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
 .ask__options--cards { display: grid; grid-template-columns: 1fr 1fr; }
 .ask__options--cards .ask__opt { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; min-height: 108px; border-radius: 16px; }
 .ask__options--cards .ask__opt-arrow { position: absolute; top: 14px; right: 14px; }
