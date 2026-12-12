@@ -33,7 +33,6 @@
                 <span class="brand__name">{{ $profile['name'] }}</span>
             </a>
             <nav class="site-nav" id="site-nav" aria-label="Main">
-                <a href="{{ route('home') }}#services">Services</a>
                 <a href="{{ route('home') }}#cases">Work</a>
                 <a href="{{ route('home') }}#process">Process</a>
                 <a href="{{ route('vouchers') }}">Vouchers</a>
