@@ -224,7 +224,73 @@ a { color: inherit; }
 .cta-band__title { margin: 8px 0 0; font-size: clamp(110px, 16vw, 220px); }
 .cta-band__side { max-width: 420px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
 .cta-band__side p { margin: 0; color: var(--muted); }
-.cta-band__photo { width: clamp(160px, 16vw, 220px); --cut-size: 32px; }
+
+/* Contact band: headline with an inline portrait that opens on scroll */
+.contact-x { overflow: hidden; }
+.contact-x__title {
+    margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.02em 0.16em;
+    font-size: clamp(92px, 17vw, 270px); line-height: 0.84;
+}
+.contact-x__word { display: inline-block; }
+.contact-x__word:last-child { transition-delay: 0.12s; }
+.contact-x__photo {
+    position: relative; display: inline-block; flex: 0 0 auto;
+    height: 0.74em; width: 1.5em; overflow: hidden; border-radius: 999px;
+    background: #c8c8c8; transform: translateY(-0.03em);
+    clip-path: inset(0 50% 0 50% round 999px);
+    transition: clip-path 1.2s var(--ease) 0.15s;
+}
+.contact-x__photo.is-in, .no-js .contact-x__photo { clip-path: inset(0 0 0 0 round 999px); }
+.contact-x__photo img {
+    position: absolute; left: 0; top: -15%; width: 100%; height: 130%; object-fit: cover; object-position: 50% 30%;
+    filter: grayscale(1) contrast(1.05);
+    transform: translate3d(0, var(--py, 0px), 0) scale(1.18);
+    transition: filter 0.6s var(--ease), transform 1.4s var(--ease);
+}
+.contact-x__photo.is-in img { transform: translate3d(0, var(--py, 0px), 0) scale(1); }
+.contact-x__title:hover .contact-x__photo img { filter: grayscale(0) contrast(1); }
+
+.contact-x__foot {
+    margin-top: clamp(40px, 6vw, 72px); padding-top: 28px; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; gap: 28px 48px; align-items: center;
+}
+.contact-x__lead { margin: 0; max-width: 380px; color: var(--muted); }
+.contact-x__mail { display: flex; flex-direction: column; gap: 6px; text-decoration: none; min-width: 0; }
+.contact-x__mail-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.contact-x__mail-addr {
+    font-size: clamp(18px, 2vw, 26px); overflow-wrap: anywhere;
+    background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat;
+    padding-bottom: 4px; transition: background-size 0.5s var(--ease);
+}
+.contact-x__mail:hover .contact-x__mail-addr { background-size: 100% 1px; }
+
+.contact-x__badge {
+    position: relative; display: grid; place-items: center; width: 148px; aspect-ratio: 1;
+    border-radius: 50%; border: 1px solid var(--navy); color: var(--navy); text-decoration: none;
+    transition: background-color 0.5s var(--ease), color 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.contact-x__badge svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: badge-spin 16s linear infinite; }
+.contact-x__badge text { fill: currentColor; font-family: var(--font-body); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+.contact-x__badge-arrow { font-size: 34px; line-height: 1; transition: transform 0.5s var(--ease); }
+.contact-x__badge:hover { background: var(--navy); color: var(--paper); transform: scale(1.04); }
+.contact-x__badge:hover .contact-x__badge-arrow { transform: rotate(45deg); }
+@keyframes badge-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 900px) {
+    .contact-x__foot { grid-template-columns: 1fr auto; }
+    .contact-x__lead { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+    .contact-x__title { font-size: clamp(72px, 24vw, 120px); }
+    .contact-x__photo { width: 1.3em; }
+    .contact-x__badge { width: 112px; }
+    .contact-x__badge text { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .contact-x__photo { clip-path: none; transition: none; }
+    .contact-x__photo img { transform: none; transition: none; }
+    .contact-x__badge svg { animation: none; }
+}
 
 /* Footer */
 .site-footer { background: var(--navy); color: var(--paper); }

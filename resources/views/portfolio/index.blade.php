@@ -118,18 +118,35 @@
         </div>
     </section>
 
-    <section class="section" aria-labelledby="cta-title">
-        <div class="wrap cta-band">
-            <div>
-                <p class="eyebrow">{{ $cta['eyebrow'] }}</p>
-                <h2 class="disp cta-band__title" id="cta-title" data-reveal>{{ $cta['title'] }}</h2>
-            </div>
-            <div class="cta-band__side">
-                <figure class="portrait cta-band__photo">
-                    <img src="{{ asset('images/portrait.webp') }}" alt="{{ $data['profile']['name'] }}" width="640" height="800" loading="lazy">
-                </figure>
-                <p>{{ $cta['lead'] }}</p>
-                <a href="{{ route('checkout') }}" class="pill">Create something cool →</a>
+    @php
+        $ctaWords = explode(' ', trim($cta['title']));
+        $ctaLast = array_pop($ctaWords);
+        $ctaHead = implode(' ', $ctaWords);
+    @endphp
+    <section class="section contact-x" aria-labelledby="cta-title">
+        <div class="wrap">
+            <p class="eyebrow">{{ $cta['eyebrow'] }}</p>
+            <h2 class="disp contact-x__title" id="cta-title">
+                <span class="contact-x__word" data-reveal>{{ $ctaHead }}</span>
+                <span class="contact-x__photo" data-photo-reveal aria-hidden="true">
+                    <img src="{{ asset('images/portrait.webp') }}" alt="" width="640" height="800" loading="lazy" data-parallax>
+                </span>
+                <span class="contact-x__word" data-reveal>{{ $ctaLast }}</span>
+            </h2>
+
+            <div class="contact-x__foot">
+                <p class="contact-x__lead">{{ $cta['lead'] }}</p>
+                <a class="contact-x__mail" href="mailto:{{ $data['profile']['email'] }}">
+                    <span class="contact-x__mail-label">Or write to</span>
+                    <span class="contact-x__mail-addr">{{ $data['profile']['email'] }}</span>
+                </a>
+                <a href="{{ route('checkout') }}" class="contact-x__badge" aria-label="Create something cool">
+                    <svg viewBox="0 0 200 200" aria-hidden="true">
+                        <defs><path id="badge-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+                        <text><textPath href="#badge-ring" textLength="486" lengthAdjust="spacing">Create something cool · Create something cool ·</textPath></text>
+                    </svg>
+                    <span class="contact-x__badge-arrow" aria-hidden="true">↗</span>
+                </a>
             </div>
         </div>
     </section>
