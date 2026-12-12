@@ -18,6 +18,20 @@ class PagesTest extends TestCase
             ->assertSee(route('start', ['service' => 'company-profile']), false);
     }
 
+    public function test_home_has_under_the_hood_then_the_cases(): void
+    {
+        $html = $this->get('/')->assertOk()
+            ->assertSeeInOrder(['Stalk the services', 'Under the hood', 'Payments', 'Admin dashboard', 'Speed and Google', 'Stalk the cases', 'Built for', 'Everglow'])
+            ->assertSee('Worried checkout breaks when real money moves?')
+            ->assertSee('https://blizanac.id', false)
+            ->assertDontSee('/checkout', false)
+            ->assertDontSee('pay the starting fee')
+            ->getContent();
+
+        $this->assertSame(1, substr_count($html, 'id="cases"'));
+        $this->assertSame(1, substr_count($html, 'id="vouchers"'));
+    }
+
     public function test_policy_pages_load(): void
     {
         $this->get('/terms')->assertOk()->assertSee('Quotes and invoices')->assertSee('forfeited');

@@ -37,7 +37,9 @@
     <p>{{ $copy[1] }}</p>
 
     @if($isVoucher && $state === 'paid' && $voucher && in_array($voucher['status'], ['active', 'redeemed'], true))
-        @php($when = fn ($d) => \Illuminate\Support\Carbon::parse($d)->timezone('Asia/Jakarta')->format('j F Y, H:i').' WIB')
+        @php
+            $when = fn ($d) => \Illuminate\Support\Carbon::parse($d)->timezone('Asia/Jakarta')->format('j F Y, H:i').' WIB';
+        @endphp
         <div class="voucher-issued">
             <p class="eyebrow">Your voucher code</p>
             <p class="voucher-code">{{ $voucher['code'] }}</p>

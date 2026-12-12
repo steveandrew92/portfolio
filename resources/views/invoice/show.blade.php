@@ -40,7 +40,9 @@
     @if($invoice['status'] === 'unpaid')
         <div class="voucher-box">
             @if($applied)
-                @php($v = $applied['voucher'])
+                @php
+                    $v = $applied['voucher'];
+                @endphp
                 <p class="voucher-box__title">Voucher {{ $v['code'] }} applied</p>
                 <dl class="voucher-box__sum">
                     <dt>Invoice</dt><dd>{{ $rp($invoice['amount']) }}</dd>

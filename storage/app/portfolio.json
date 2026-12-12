@@ -31,7 +31,7 @@
       },
       {
         "label": "Create something cool",
-        "href": "/checkout"
+        "href": "/start"
       }
     ],
     "marquees": [
@@ -89,6 +89,63 @@
       }
     ]
   },
+  "under_the_hood": {
+    "eyebrow": "Under the hood",
+    "title": "Under the hood",
+    "lead": "The parts people worry are too hard to build. Each one is a normal day of work here.",
+    "items": [
+      {
+        "title": "Payments",
+        "worry": "Worried checkout breaks when real money moves?",
+        "built": "Payment gateways such as Duitku and Xendit, wired to your orders.",
+        "result": "Customers pay, and orders mark themselves paid.",
+        "proof": "Blizanac"
+      },
+      {
+        "title": "Shipping",
+        "worry": "Typing shipping costs by hand for every order?",
+        "built": "Courier rates and tracking pulled into checkout.",
+        "result": "Customers see the real cost before they pay."
+      },
+      {
+        "title": "Member accounts",
+        "worry": "Afraid of passwords and customer data leaking?",
+        "built": "Sign-in, roles and member areas on proven, tested auth.",
+        "result": "Each person sees only what is theirs."
+      },
+      {
+        "title": "Admin dashboard",
+        "worry": "Still running the business from spreadsheets?",
+        "built": "One admin for products, orders and customers.",
+        "result": "Your team updates everything without calling a developer.",
+        "proof": "Blizanac"
+      },
+      {
+        "title": "Stock sync",
+        "worry": "Selling something online that is already gone from the shelf?",
+        "built": "One stock record, synced to your store and sales channels.",
+        "result": "The same number everywhere."
+      },
+      {
+        "title": "Notifications",
+        "worry": "Customers keep asking whether their order is done?",
+        "built": "Automatic WhatsApp and email updates at each step.",
+        "result": "Fewer chats, calmer customers."
+      },
+      {
+        "title": "Migration",
+        "worry": "Scared of losing data when you leave the old site?",
+        "built": "Content, users and orders moved over and checked before launch.",
+        "result": "New site, same data, no gap."
+      },
+      {
+        "title": "Speed and Google",
+        "worry": "Slow pages and nowhere on Google?",
+        "built": "Light pages, clean markup and search basics done right.",
+        "result": "Pages load fast and search engines can read them."
+      }
+    ]
+  },
   "process": {
     "eyebrow": "The process",
     "title": "How it works",
@@ -103,7 +160,7 @@
       },
       {
         "title": "Pay",
-        "text": "Check out on this site. Duitku handles the payment."
+        "text": "You get an invoice link and pay it through Duitku. A voucher works there too."
       },
       {
         "title": "Ship",
@@ -113,7 +170,7 @@
   },
   "cases": {
     "eyebrow": "Selected cases",
-    "title": "Cases",
+    "title": "Stalk the cases",
     "items": [
       {
         "title": "Blizanac Skincare Platform",
@@ -185,6 +242,6 @@
   "cta": {
     "eyebrow": "Create",
     "title": "Got a project?",
-    "lead": "Answer a few questions, pick a service and pay the starting fee. Then we lock the scope together."
+    "lead": "Answer a few questions and get the scope, timeline and price in writing. Nothing is paid until you agree."
   }
 }
