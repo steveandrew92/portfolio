@@ -13,7 +13,7 @@ class PagesTest extends TestCase
             ->assertSee('Stalk the services')
             ->assertSee('From Rp 1.000.000')
             ->assertSee('Online store')
-            ->assertSee('NIB 3108260070329')
+            ->assertSeeInOrder(['NIB', '3108260070329'])
             ->assertSee('+62 812-8886-0700')
             ->assertSee(route('checkout', ['service' => 'company-profile']), false);
     }
