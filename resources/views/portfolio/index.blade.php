@@ -24,10 +24,9 @@
             @endforeach
         </div>
 
-        <figure class="portrait">
-            <img src="{{ asset('images/portrait.webp') }}" alt="Portrait of {{ $data['profile']['name'] }}" width="640" height="800" fetchpriority="high">
-        </figure>
-        <h1 class="disp hero__title" id="hero-title">{{ $data['profile']['name'] }}</h1>
+        <h1 class="hero__logo" id="hero-title">
+            <img src="{{ asset('images/brand/logo-steventandrean-dark.png') }}" alt="{{ $data['profile']['name'] }}" width="1587" height="1884" fetchpriority="high">
+        </h1>
         <p class="hero__lead">{{ $hero['lead'] }} {{ $hero['price_note'] }} <strong>{{ $rp($from) }}</strong>.</p>
         <nav class="hero__actions" aria-label="Start">
             @foreach($hero['actions'] as $i => $action)
