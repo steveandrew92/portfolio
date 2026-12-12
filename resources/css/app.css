@@ -656,3 +656,28 @@ a { color: inherit; }
     .hero__logo img { width: min(260px, 74vw); max-height: min(12vh, 92px); }
     .hero__actions { margin-top: 0.3rem; }
 }
+
+/* Hero marquee hover shots (as on .dev) */
+.hero .marquee { pointer-events: auto; cursor: default; }
+.hero__logo { pointer-events: none; }
+.hover-shot {
+    position: fixed; top: 0; left: 0; z-index: 25; max-width: min(48vw, 420px); max-height: min(56vh, 380px);
+    opacity: 0; visibility: hidden; pointer-events: none; transform: translate3d(-50%, -50%, 0) scale(0.9);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.28s var(--ease); will-change: transform, opacity;
+}
+.hover-shot.is-visible { opacity: 1; visibility: visible; transform: translate3d(-50%, -50%, 0) scale(1); }
+.hover-shot__stage { position: relative; display: grid; place-items: center; }
+.hover-shot__img {
+    grid-area: 1 / 1; display: block; width: auto; height: auto; max-width: min(48vw, 420px); max-height: min(56vh, 380px);
+    object-fit: contain; opacity: 0; transform: scale(0.96) translate3d(0, 6px, 0);
+    transition: opacity 0.2s ease, transform 0.24s var(--ease);
+}
+.hover-shot__img:not([src]) { display: none; }
+.hover-shot__img.is-active { opacity: 1; transform: none; z-index: 2; }
+.hover-shot__img.is-exit { opacity: 0; transform: scale(1.02) translate3d(0, -4px, 0); z-index: 1; }
+@media (max-width: 1024px) {
+    .hover-shot, .hover-shot__img { max-width: min(56vw, 360px); max-height: min(50vh, 320px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hover-shot, .hover-shot__img { transition-duration: 0.01ms; }
+}

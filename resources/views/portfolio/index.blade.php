@@ -14,7 +14,7 @@
     <section class="hero" aria-labelledby="hero-title">
         <div class="marquees" aria-hidden="true">
             @foreach($hero['marquees'] as $row)
-                <div class="marquee" data-direction="{{ $row['direction'] }}" style="--duration: {{ (int) $row['duration'] }}s">
+                <div class="marquee" data-direction="{{ $row['direction'] }}" data-marquee-id="{{ \Illuminate\Support\Str::snake(\Illuminate\Support\Str::lower($row['text'])) }}" style="--duration: {{ (int) $row['duration'] }}s">
                     <div class="marquee__track">
                         @for($i = 0; $i < 6; $i++)
                             <span class="marquee__item">{{ $row['text'] }}</span>
@@ -40,6 +40,12 @@
                 @endif
             @endforeach
         </nav>
+        <div class="hover-shot" data-hover-shot aria-hidden="true">
+            <div class="hover-shot__stage">
+                <img class="hover-shot__img" alt="" width="480" height="320" decoding="async">
+                <img class="hover-shot__img" alt="" width="480" height="320" decoding="async">
+            </div>
+        </div>
         <a class="hero-scroll" href="#services" aria-label="Scroll to services">
             <span class="hero-scroll__label">Scroll</span>
             <span class="hero-scroll__mouse" aria-hidden="true"><span class="hero-scroll__wheel"></span></span>
