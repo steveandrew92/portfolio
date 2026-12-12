@@ -1,3 +1,9 @@
-import { initPortfolio } from './portfolio';
+import { initSite } from './site';
+import { initCheckoutChat } from './checkout-chat';
 
-document.addEventListener('DOMContentLoaded', initPortfolio);
+document.documentElement.classList.remove('no-js');
+
+document.addEventListener('DOMContentLoaded', () => {
+    initSite();
+    initCheckoutChat();
+});

@@ -196,9 +196,30 @@ Edit file:
 
 `storage/app/portfolio.json`
 
-Struktur: `profile`, `theme.roles`, `roles.{system_analyst|software_developer|design_editor}` dengan `catalog[]` per role.
+Struktur: `profile`, `business` (NIB, alamat), `hero`, `services.items[]` (nama, ringkasan, `price` dalam Rupiah), `process`, `cases.items[]`, `cta`. Harga checkout diambil dari `services.items[].price`.
 
 Setelah edit: commit → push → pull di server → `cache:clear` jika perlu.
+
+---
+
+## Bagian E — Pembayaran Duitku
+
+Checkout ada di `/checkout`. Pembeli diarahkan ke halaman bayar Duitku (POP), lalu kembali ke `/payment/return`. Duitku mengirim hasil bayar ke `/payment/duitku/callback`. Pesanan disimpan sebagai file JSON di `storage/app/private/orders/` (tanpa database).
+
+1. Di server, tambahkan ke `.env` (jangan di-commit):
+
+```bash
+DUITKU_MERCHANT_CODE=kode-merchant-dari-dashboard
+DUITKU_API_KEY=api-key-dari-dashboard
+DUITKU_SANDBOX=true
+```
+
+2. Jalankan `/opt/alt/php84/usr/bin/php artisan config:cache` lagi setelah mengubah `.env`.
+3. Di dashboard Duitku (proyek sandbox), isi URL website `https://steventandrean.id` dan callback URL `https://steventandrean.id/payment/duitku/callback`.
+4. Coba bayar di `/checkout` dengan metode pembayaran sandbox.
+5. Setelah akun disetujui: ganti ke kode merchant dan API key produksi, set `DUITKU_SANDBOX=false`, lalu `config:cache`.
+
+Pastikan folder `storage/app/private` bisa ditulis oleh PHP.
 
 ---
 
