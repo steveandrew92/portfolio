@@ -203,7 +203,7 @@ export function initAskChat() {
         }
         bar.hidden = false;
         bar.querySelector('span').style.width = `${Math.round((step / total) * 100)}%`;
-        bar.querySelector('small').textContent = step >= total ? 'Brief ready' : `Step ${step + 1} of ${total}`;
+        bar.querySelector('small').textContent = step >= total ? 'Brief sent' : step + 1 >= total ? 'Last step' : `Step ${step + 1} of ${total}`;
     }
 
     function hello() {
