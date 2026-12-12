@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\DuitkuClient;
+use App\Services\InvoiceStore;
 use App\Services\OrderStore;
 use App\Services\PortfolioDataService;
 use Illuminate\Http\RedirectResponse;
@@ -19,6 +20,7 @@ class CheckoutController extends Controller
         private readonly PortfolioDataService $portfolio,
         private readonly OrderStore $orders,
         private readonly DuitkuClient $duitku,
+        private readonly InvoiceStore $invoices,
     ) {}
 
     public function create(Request $request): View
@@ -124,6 +126,10 @@ class CheckoutController extends Controller
                 'payment_code' => $data['paymentCode'] ?? null,
                 'paid_at' => $paid ? now()->toIso8601String() : null,
             ], fn ($value) => $value !== null));
+
+            if ($paid) {
+                $this->settleInvoice($order, $data['reference'] ?? null);
+            }
         }
 
         return response('OK', 200);
@@ -171,6 +177,8 @@ class CheckoutController extends Controller
         }
 
         if ($status['status_code'] === '00' && ($status['amount'] === null || $status['amount'] === (int) $order['amount'])) {
+            $this->settleInvoice($order, $order['reference'] ?? null);
+
             return $this->orders->update((string) $order['order_id'], ['status' => 'paid', 'paid_at' => now()->toIso8601String()]) ?? $order;
         }
 
@@ -179,6 +187,18 @@ class CheckoutController extends Controller
         }
 
         return $order;
+    }
+
+    /**
+     * When the paid order belongs to a client invoice, mark that invoice paid too.
+     *
+     * @param  array<string, mixed>  $order
+     */
+    private function settleInvoice(array $order, ?string $reference): void
+    {
+        if (! empty($order['invoice'])) {
+            $this->invoices->markPaid((string) $order['invoice'], (string) $order['order_id'], $reference);
+        }
     }
 
     /**

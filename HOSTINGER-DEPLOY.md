@@ -221,6 +221,21 @@ DUITKU_SANDBOX=true
 
 Pastikan folder `storage/app/private` bisa ditulis oleh PHP.
 
+### E2. Tagihan per klien (`/admin`)
+
+1. Tambahkan ke `.env` di server (pakai password panjang dan unik, jangan di-commit):
+
+```bash
+ADMIN_PASSWORD=password-panjang-anda
+```
+
+2. Jalankan `/opt/alt/php84/usr/bin/php artisan config:cache` lagi.
+3. Buka https://steventandrean.id/admin, masuk dengan password itu.
+4. Isi nama klien, email, deskripsi, dan nominal, lalu **Create invoice**. Salin link yang muncul dan kirim ke klien.
+5. Klien membuka link `https://steventandrean.id/pay/...`, menekan **Pay**, lalu membayar lewat Duitku. Status berubah jadi **Paid** setelah Duitku mengirim callback.
+
+Tagihan disimpan sebagai file JSON di `storage/app/private/invoices/`. Tanpa `ADMIN_PASSWORD`, halaman admin tidak bisa dibuka (404).
+
 ---
 
 ## Bagian F — Deploy otomatis dari GitHub
