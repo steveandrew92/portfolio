@@ -74,7 +74,8 @@ export function initAskChat() {
 
     const botBubble = () => {
         const wrap = document.createElement('div');
-        wrap.className = 'bubble bubble--bot';
+        const prev = log.lastElementChild;
+        wrap.className = 'bubble bubble--bot' + (prev && prev.classList.contains('bubble--bot') ? ' is-cont' : '');
         const mark = document.createElement('span');
         mark.className = 'brand__mark';
         mark.setAttribute('aria-hidden', 'true');
@@ -118,10 +119,10 @@ export function initAskChat() {
     };
 
     // options: [{ label, run: fn } | { label, href, external }]
-    function choices(options) {
+    function choices(options, layout = options.length > 4 ? 'list' : 'chips') {
         input.innerHTML = '';
         const group = document.createElement('div');
-        group.className = 'ask__options';
+        group.className = `ask__options ask__options--${layout}`;
         group.setAttribute('role', 'group');
         group.setAttribute('aria-label', 'Choose a reply');
         options.forEach((opt, i) => {
@@ -141,12 +142,33 @@ export function initAskChat() {
                 el.type = 'button';
                 el.addEventListener('click', () => {
                     input.innerHTML = '';
+                    log.querySelector('.ask__hello')?.classList.add('is-small');
                     me(opt.label);
                     opt.run();
                 });
             }
             el.className = 'ask__opt' + (opt.primary ? ' ask__opt--primary' : '');
-            el.textContent = opt.label;
+            if (opt.icon) {
+                const ic = document.createElement('span');
+                ic.className = 'ask__opt-icon';
+                ic.setAttribute('aria-hidden', 'true');
+                ic.textContent = opt.icon;
+                el.append(ic);
+            }
+            const txt = document.createElement('span');
+            txt.className = 'ask__opt-text';
+            txt.textContent = opt.label;
+            if (opt.hint) {
+                const h = document.createElement('small');
+                h.textContent = opt.hint;
+                txt.append(h);
+            }
+            el.append(txt);
+            const arrow = document.createElement('span');
+            arrow.className = 'ask__opt-arrow';
+            arrow.setAttribute('aria-hidden', 'true');
+            arrow.textContent = opt.external ? '↗' : '→';
+            el.append(arrow);
             el.style.animationDelay = `${i * 40}ms`;
             group.append(el);
         });
@@ -154,12 +176,45 @@ export function initAskChat() {
         scrollDown();
     }
 
-    const flow = async (lines, options) => {
+    const flow = async (lines, options, layout) => {
         const token = run;
         input.innerHTML = '';
         const ok = await say(lines, token);
-        if (ok && token === run) choices(options);
+        if (ok && token === run) choices(options, layout);
     };
+
+    // Brief progress shown in the header while scoping a project.
+    const bar = panel.querySelector('[data-ask-progress]');
+    function progress(step, total) {
+        if (!bar) return;
+        if (!total) {
+            bar.hidden = true;
+            return;
+        }
+        bar.hidden = false;
+        bar.querySelector('span').style.width = `${Math.round((step / total) * 100)}%`;
+        bar.querySelector('small').textContent = step >= total ? 'Brief ready' : `Step ${step + 1} of ${total}`;
+    }
+
+    function hello() {
+        const box = document.createElement('div');
+        box.className = 'ask__hello';
+        box.innerHTML = `<span class="ask__hello-mark" aria-hidden="true"></span>
+            <p class="ask__hello-eyebrow">Stevent's assistant</p>
+            <p class="ask__hello-title">Hi there. What can I help you with?</p>
+            <p class="ask__hello-text">Pick a question below. Most answers take a few seconds, a project brief about a minute.</p>`;
+        log.append(box);
+    }
+
+    function card(className, html) {
+        const el = document.createElement('div');
+        el.className = className;
+        el.innerHTML = html;
+        log.append(el);
+        scrollDown();
+        return el;
+    }
+    const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
     // ---------- conversation ----------
 
@@ -169,29 +224,34 @@ export function initAskChat() {
     ];
 
     function menu() {
-        flow('What would you like to know?', mainOptions());
+        progress(0, 0);
+        flow('What would you like to know?', mainOptions(), 'cards');
     }
 
     function mainOptions() {
         return [
-            { label: 'I want to start a project', run: projectStart, primary: true },
-            { label: 'Show me your work', run: work },
-            { label: 'How much does it cost?', run: pricing },
-            { label: 'How do you work?', run: process },
-            { label: 'Who is Stevent?', run: about },
-            { label: 'Talk to Stevent directly', run: human },
+            { label: 'Start a project', hint: 'Scope it in a minute', icon: '✦', run: projectStart, primary: true },
+            { label: 'Show me your work', hint: 'Recent cases', icon: '◫', run: work },
+            { label: 'What does it cost?', hint: 'Prices & payment', icon: 'Rp', run: pricing },
+            { label: 'How do you work?', hint: 'Four simple steps', icon: '↻', run: process },
+            { label: 'Who is Stevent?', hint: 'A quick intro', icon: '☺', run: about },
+            { label: 'Talk to Stevent', hint: 'WhatsApp or email', icon: '✉', run: human },
         ];
     }
 
     function greet() {
-        flow(["Hi, I'm Stevent's assistant.", 'What brings you here today?'], mainOptions());
+        hello();
+        choices(mainOptions(), 'cards');
     }
 
-    function work() {
+    async function work() {
         const cases = config.cases || [];
-        const lines = ['Here are a few recent projects:'];
-        cases.slice(0, 3).forEach((c) => lines.push(`${c.title}: ${c.summary}`));
-        if (cases.length > 3) lines.push(`Plus ${cases.length - 3} more in the Cases section.`);
+        const token = run;
+        input.innerHTML = '';
+        const ok = await say('Here are a few recent projects:', token);
+        if (!ok || token !== run) return;
+        card('ask__cases', cases.slice(0, 3).map((c) => `<div class="ask__case"><p class="ask__case-role">${esc(c.role)}</p><p class="ask__case-title">${esc(c.title)}</p><p>${esc(c.summary)}</p></div>`).join(''));
+        const lines = cases.length > 3 ? [`Plus ${cases.length - 3} more in the Cases section.`] : ['Want to build something like this?'];
         flow(lines, [
             { label: 'See all cases', href: '#cases' },
             ...backOptions(),
@@ -209,12 +269,14 @@ export function initAskChat() {
         ]);
     }
 
-    function process() {
+    async function process() {
         const steps = config.steps || [];
-        const lines = steps.length
-            ? ['It takes four steps:', ...steps.map((s, i) => `${i + 1}. ${s.title}: ${s.text}`)]
-            : ['Brief, quote, pay, ship. You always see the scope and price before paying.'];
-        flow(lines, backOptions());
+        const token = run;
+        input.innerHTML = '';
+        const ok = await say(`It takes ${steps.length || 4} steps. You always see scope and price before you pay.`, token);
+        if (!ok || token !== run) return;
+        if (steps.length) card('ask__steps', steps.map((st, i) => `<div class="ask__step"><span>${String(i + 1).padStart(2, '0')}</span><div><p class="ask__step-title">${esc(st.title)}</p><p>${esc(st.text)}</p></div></div>`).join(''));
+        flow([], backOptions());
     }
 
     function about() {
@@ -240,6 +302,7 @@ export function initAskChat() {
 
     function projectStart() {
         brief = { type: null, answers: [] };
+        progress(0, 1);
         const types = Object.keys(PROJECT_TYPES);
         flow(["Great, let's scope it together. It takes about a minute.", 'What are we building?'], [
             ...types.map((t) => ({ label: t, run: () => pickType(t) })),
@@ -271,6 +334,7 @@ export function initAskChat() {
     }
 
     function ask(questions, index, intro) {
+        progress(index + 1, questions.length + 2);
         if (index >= questions.length) {
             details();
             return;
@@ -292,8 +356,10 @@ export function initAskChat() {
     async function details() {
         const token = run;
         input.innerHTML = '';
-        const summary = brief.answers.map((a) => `${a.q}: ${a.a}`).join(' · ');
-        const ok = await say(['Thanks! Here is your brief so far:', summary, 'Where should Stevent send your quote?'], token);
+        const ok1 = await say('Nice. Here is your brief:', token);
+        if (!ok1 || token !== run) return;
+        card('ask__brief', `<p class="ask__brief-head">Project brief</p><dl>${brief.answers.map((a) => `<div><dt>${esc(a.q)}</dt><dd>${esc(a.a)}</dd></div>`).join('')}</dl>`);
+        const ok = await say('Where should Stevent send your quote?', token);
         if (!ok || token !== run) return;
         input.append(briefForm());
         input.querySelector('input')?.focus({ preventScroll: true });
@@ -390,14 +456,9 @@ export function initAskChat() {
         options.push({ label: 'Also send on WhatsApp', href: wa, external: true });
         options.push({ label: 'Back to start', run: menu });
 
-        flow(
-            [
-                `Got it, ${first}. Your brief is with Stevent.`,
-                `He will reply to ${email} within one business day with the scope, timeline and price.`,
-                'Want to move faster?',
-            ],
-            options,
-        );
+        progress(1, 1);
+        card('ask__done', `<span class="ask__done-icon" aria-hidden="true">✓</span><div><p class="ask__done-title">Brief sent, ${esc(first)}.</p><p>Stevent will reply to <strong>${esc(email)}</strong> within one business day with the scope, timeline and price.</p></div>`);
+        flow('Want to move faster?', options, 'list');
     }
 
     // ---------- open / close ----------
@@ -431,6 +492,7 @@ export function initAskChat() {
         log.innerHTML = '';
         input.innerHTML = '';
         brief = { type: null, answers: [] };
+        progress(0, 0);
         greet();
     }
 
