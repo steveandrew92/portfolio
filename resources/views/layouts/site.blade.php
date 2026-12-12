@@ -22,7 +22,7 @@
     <link rel="preload" href="{{ asset('fonts/ppneuemontreal-book.woff2') }}" as="font" type="font/woff2" crossorigin>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="{{ request()->routeIs('home') ? 'is-home' : '' }}">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header" data-site-header>
