@@ -570,6 +570,8 @@ a { color: inherit; }
     .hero__links { display: none; }
     .status { grid-column: 1; }
     .hero-cta { font-size: 11px; letter-spacing: 0.14em; }
+    .hero__actions { flex-direction: column; gap: 0; }
+    .hero__sep { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
     .hero-scroll__wheel, .status__dot { animation: none; }
