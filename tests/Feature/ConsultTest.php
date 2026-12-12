@@ -32,7 +32,7 @@ class ConsultTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Ask me anything')
-            ->assertSee(route('consult.store'), false);
+            ->assertSee('data-ask', false);
     }
 
     public function test_brief_is_saved(): void
