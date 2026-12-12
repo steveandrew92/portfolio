@@ -11,7 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Duitku posts payment results server-to-server; it has no CSRF token.
+        $middleware->validateCsrfTokens(except: ['payment/duitku/callback']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
