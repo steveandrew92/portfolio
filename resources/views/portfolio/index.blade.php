@@ -25,22 +25,32 @@
         </div>
 
         <h1 class="hero__logo" id="hero-title">
-            <img src="{{ asset('images/brand/logo-steventandrean-dark.png') }}" alt="{{ $data['profile']['name'] }}" width="1587" height="1884" fetchpriority="high">
+            <img src="{{ asset('images/brand/logo-wordmark.png') }}" alt="{{ $data['profile']['name'] }}" width="1024" height="299" fetchpriority="high">
         </h1>
-        <p class="hero__lead">{{ $hero['lead'] }} {{ $hero['price_note'] }} <strong>{{ $rp($from) }}</strong>.</p>
+        <p class="sr-only">{{ $hero['lead'] }} {{ $hero['price_note'] }} {{ $rp($from) }}.</p>
         <nav class="hero__actions" aria-label="Start">
             @foreach($hero['actions'] as $i => $action)
-                <a href="{{ $action['href'] }}" class="line-link {{ $i === 0 ? 'line-link--strong' : 'line-link--soft' }}">
-                    {{ $action['label'] }}
-                    <span class="line-link__line" aria-hidden="true"></span>
-                    <span class="line-link__arrow" aria-hidden="true">→</span>
+                <a href="{{ $action['href'] }}" class="hero-cta {{ $i === 0 ? 'hero-cta--primary' : 'hero-cta--secondary' }}">
+                    <span class="hero-cta__label">{{ $action['label'] }}</span>
+                    <span class="hero-cta__line" aria-hidden="true"></span>
+                    <svg class="hero-cta__arrow" width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16M12 1l5 4-5 4" stroke="currentColor" stroke-width="1.25"/></svg>
                 </a>
                 @if($i === 0 && count($hero['actions']) > 1)
                     <span class="hero__sep" aria-hidden="true"></span>
                 @endif
             @endforeach
         </nav>
-        <a class="hero__scroll" href="#services">Scroll</a>
+        <a class="hero-scroll" href="#services" aria-label="Scroll to services">
+            <span class="hero-scroll__label">Scroll</span>
+            <span class="hero-scroll__mouse" aria-hidden="true"><span class="hero-scroll__wheel"></span></span>
+        </a>
+        <div class="hero__dock">
+            <nav class="hero__links" aria-label="Contact">
+                <a href="mailto:{{ $data['profile']['email'] }}">Email</a>
+                <a href="{{ $data['profile']['whatsapp'] }}" target="_blank" rel="noopener">WhatsApp</a>
+            </nav>
+            <a class="status" href="#contact"><span class="status__dot" aria-hidden="true"></span>Open for work</a>
+        </div>
     </section>
 
     <section class="section" id="services" aria-labelledby="services-title">
