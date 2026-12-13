@@ -1125,7 +1125,7 @@ main { padding-top: 96px; }
 .cursor-chip { position: fixed; left: 0; top: 0; z-index: 70; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--accent); color: var(--navy); display: grid; place-items: center; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; pointer-events: none; transform: translate3d(var(--x, -200px), var(--y, -200px), 0) scale(var(--s, 0)); transition: transform 0.35s var(--ease); }
 
 /* Case without screenshots: a typographic stage instead of a cover. */
-.stage--type { align-content: center; justify-items: start; gap: 18px; padding: clamp(24px, 4vw, 48px); background: radial-gradient(80% 90% at 70% 30%, rgba(255, 91, 46, 0.22), transparent 65%), var(--navy); color: var(--paper); }
-.stage--type__name { font-size: clamp(64px, 7vw, 112px); line-height: 0.84; max-width: 9ch; }
+.stage--type { aspect-ratio: auto; min-height: clamp(240px, 26vw, 380px); align-content: center; justify-items: start; gap: 18px; padding: clamp(24px, 4vw, 48px); background: radial-gradient(80% 90% at 70% 30%, rgba(255, 91, 46, 0.22), transparent 65%), var(--navy); color: var(--paper); }
+.stage--type__name { font-size: clamp(64px, 7vw, 112px); line-height: 0.84; max-width: 12ch; }
 .stage--type__parts { display: flex; flex-wrap: wrap; gap: 8px; }
 .stage--type__parts span { padding: 7px 13px; border-radius: 999px; background: rgba(244, 244, 242, 0.1); box-shadow: inset 0 0 0 1px rgba(244, 244, 242, 0.18); font-size: 13px; font-weight: 500; }
