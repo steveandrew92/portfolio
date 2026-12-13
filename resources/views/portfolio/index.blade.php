@@ -198,6 +198,17 @@
                             <a class="stage stage--wide case-card__stage" href="{{ $case['link'] ?? '#cases' }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cursor="View">
                                 <img src="{{ $case['cover'] }}" alt="" width="1920" height="1320" loading="lazy" decoding="async">
                             </a>
+                        @else
+                            <div class="stage case-card__stage stage--type" aria-hidden="true">
+                                <span class="disp stage--type__name">{{ $case['tagline'] ?? $case['title'] }}</span>
+                                @if(!empty($case['parts']))
+                                    <span class="stage--type__parts">
+                                        @foreach($case['parts'] as $part)
+                                            <span>{{ $part }}</span>
+                                        @endforeach
+                                    </span>
+                                @endif
+                            </div>
                         @endif
                     </li>
                 @endforeach

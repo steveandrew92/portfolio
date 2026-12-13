@@ -25,6 +25,7 @@ class PagesTest extends TestCase
             ->assertSeeInOrder(['Stalk the cases', 'Under the hood', 'Payments', 'Back office', 'Automatic messages', 'Stalk the cases', 'Featured', 'GritMind Race', 'Built for', 'logo-gritmind.webp', 'logo-everglow.webp', 'How it works', 'Vouchers'])
             ->assertSee('Afraid a customer pays and the order never finds out?')
             ->assertSee('https://blizanac.id', false)
+            ->assertSee('Kopkar KITA Sejahtera')
             ->assertDontSee('/checkout', false)
             ->assertDontSee('pay the starting fee')
             ->getContent();
