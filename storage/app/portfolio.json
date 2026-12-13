@@ -80,63 +80,87 @@
   "under_the_hood": {
     "eyebrow": "Under the hood",
     "title": "Under the hood",
-    "lead": "The parts people think are too hard to build. Every card below is running in a live project today.",
+    "lead": "The parts people think are too hard to build. Every one below is running in a live project today.",
     "items": [
       {
         "title": "Payments",
         "worry": "Afraid a customer pays and the order never finds out?",
         "built": "Xendit invoices for virtual accounts, e-wallets and QRIS, and Duitku on this very site. Every callback is verified, duplicates are ignored, and the invoice is checked again with the gateway before anything is marked paid.",
         "result": "Money comes in and the order updates itself.",
-        "proof": "Blizanac · GritMind Race"
+        "proof": "Blizanac · GritMind Race",
+        "image": "/images/projects/blizanac-preview.webp",
+        "image_fit": "wide",
+        "tint": "#f3e2b8"
       },
       {
         "title": "Shipping",
         "worry": "Still quoting shipping costs by hand in chat?",
         "built": "Live courier rates from Biteship right in checkout, same-day Gojek and Grab included, and a tracking timeline on every order.",
         "result": "Customers see the real cost and where their parcel is.",
-        "proof": "Blizanac"
+        "proof": "Blizanac",
+        "image": "/images/projects/blizanac-store-1.webp",
+        "image_fit": "tall",
+        "tint": "#f6d9a8"
       },
       {
         "title": "Sign-in and roles",
         "worry": "Worried about passwords and who can see what?",
         "built": "Sign in with Google and Apple, verified on the server. Email accounts, guest checkout, staff roles with their own permissions, and one-tap account deletion.",
         "result": "Each person sees only what is theirs.",
-        "proof": "GritMind Race · Blizanac · Everglow"
+        "proof": "GritMind Race · Blizanac · Everglow",
+        "image": "/images/projects/gritmind-preview.webp",
+        "image_fit": "wide",
+        "tint": "#e9b3ad"
       },
       {
         "title": "Back office",
         "worry": "Running the business from five spreadsheets?",
         "built": "One admin for products, vouchers, suppliers, purchase orders, production runs, resellers and a double-entry journal, with CSV reports for finance.",
         "result": "Your team runs the day without calling a developer.",
-        "proof": "Blizanac"
+        "proof": "Blizanac",
+        "image": "/images/projects/blizanac-admin-1.webp",
+        "image_fit": "wide",
+        "tint": "#dfe6e8"
       },
       {
         "title": "Stock that adds up",
         "worry": "Selling something that is already gone?",
         "built": "Stock is held the moment someone checks out, committed when they pay and released if the invoice expires. Batches ship oldest first.",
         "result": "No overselling, and nothing left to expire on the shelf.",
-        "proof": "Blizanac"
+        "proof": "Blizanac",
+        "image": "/images/projects/blizanac-store-1.webp",
+        "image_fit": "tall",
+        "tint": "#f0e3c4"
       },
       {
         "title": "Apps and devices",
         "worry": "Need more than a website?",
         "built": "Flutter apps for iOS, Android, tablets and Windows or macOS, talking to NFC wristbands, USB RFID readers and Bluetooth receipt printers.",
         "result": "Live on the App Store and Google Play.",
-        "proof": "GritMind Race · Everglow"
+        "proof": "GritMind Race · Everglow",
+        "image": "/images/projects/everglow-dgb-1.webp",
+        "image_fit": "tall",
+        "tint": "#efd6d3"
       },
       {
         "title": "Works offline",
         "worry": "What happens when the venue Wi-Fi drops?",
         "built": "Every scan and check-in is saved on the device first, then synced when the connection is back. Nothing gets lost, and nothing is counted twice.",
         "result": "Race timing and guest check-in keep going.",
-        "proof": "GritMind Race · Everglow"
+        "proof": "GritMind Race · Everglow",
+        "image": "/images/projects/gritmind-preview.webp",
+        "image_fit": "wide",
+        "tint": "#d9c0c0"
       },
       {
-        "title": "Messages that go out on their own",
+        "title": "Automatic messages",
         "worry": "Customers keep asking whether it is done?",
         "built": "Emails at every order step, WhatsApp broadcasts to whole guest lists, and an official WhatsApp Cloud API gateway with campaigns, templates and signed webhooks.",
         "result": "People hear from you before they need to ask.",
-        "proof": "Blizanac · Everglow · pssst"
+        "proof": "Blizanac · Everglow · pssst",
+        "image": "/images/projects/everglow-rsvp-1.webp",
+        "image_fit": "tall",
+        "tint": "#e8cfd2"
       }
     ]
   },

@@ -22,7 +22,7 @@ class PagesTest extends TestCase
     public function test_home_has_under_the_hood_then_the_cases(): void
     {
         $html = $this->get('/')->assertOk()
-            ->assertSeeInOrder(['Stalk the cases', 'Under the hood', 'Payments', 'Back office', 'Messages that go out on their own', 'Stalk the cases', 'Featured', 'GritMind Race', 'Built for', 'logo-gritmind.webp', 'logo-everglow.webp', 'Vouchers', 'How it works'])
+            ->assertSeeInOrder(['Stalk the cases', 'Under the hood', 'Payments', 'Back office', 'Automatic messages', 'Stalk the cases', 'Featured', 'GritMind Race', 'Built for', 'logo-gritmind.webp', 'logo-everglow.webp', 'How it works', 'Vouchers'])
             ->assertSee('Afraid a customer pays and the order never finds out?')
             ->assertSee('https://blizanac.id', false)
             ->assertDontSee('/checkout', false)

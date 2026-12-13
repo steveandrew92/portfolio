@@ -207,15 +207,23 @@ export function initAskChat() {
 
     // Brief progress shown in the header while scoping a project.
     const bar = panel.querySelector('[data-ask-progress]');
+    // total is unknown (null) until the project type is picked, so the first
+    // question shows "Step 1" instead of a made-up count.
     function progress(step, total) {
         if (!bar) return;
-        if (!total) {
+        if (total === 0) {
             bar.hidden = true;
             return;
         }
         bar.hidden = false;
+        const label = bar.querySelector('small');
+        if (total == null) {
+            bar.querySelector('span').style.width = '6%';
+            label.textContent = `Step ${step + 1}`;
+            return;
+        }
         bar.querySelector('span').style.width = `${Math.round((step / total) * 100)}%`;
-        bar.querySelector('small').textContent = step >= total ? 'Brief sent' : step + 1 >= total ? 'Last step' : `Step ${step + 1} of ${total}`;
+        label.textContent = step >= total ? 'Brief sent' : step + 1 >= total ? 'Last step' : `Step ${step + 1} of ${total}`;
     }
 
     function hello() {
@@ -340,7 +348,7 @@ export function initAskChat() {
 
     function projectStart() {
         brief = { type: null, answers: [] };
-        progress(0, 1);
+        progress(0, null);
         const types = Object.keys(PROJECT_TYPES);
         flow(["Great, let's scope it together. It takes about two minutes.", 'What are we building?'], [
             ...types.map((t) => ({ label: t, run: () => pickType(t) })),
