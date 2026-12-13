@@ -120,6 +120,26 @@
                     "label": "Guest link"
                 }
             ]
+        },
+        {
+            "slug": "kopkar",
+            "title": "Kopkar KITA Sejahtera",
+            "year": "2022 · 2024",
+            "role": "Software Developer",
+            "summary": "Savings and loans for the employee cooperative of PT GISTEX in Cimahi. Members check their balances and active loans, and request loans or withdrawals, from an Android app or the web portal. Admins approve requests and keep uploading the same monthly Excel, which now creates member accounts on its own.",
+            "stack": [
+                "PHP",
+                "MySQL",
+                "Android",
+                "Excel import"
+            ],
+            "link": null,
+            "parts": [
+                "Android app for members",
+                "Member web portal",
+                "Admin panel"
+            ],
+            "tagline": "Savings and loans in one app"
         }
     ]
 }
