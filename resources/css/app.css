@@ -568,7 +568,7 @@ main { padding-top: 96px; }
 
 /* ---------- Home hero: matches steventandrean.dev ---------- */
 .hero {
-    min-height: 100dvh; padding: 0; background: var(--paper);
+    min-height: 100dvh; padding: 0; background: #fff;
     display: grid; place-items: center; align-content: center;
 }
 .hero .marquees { gap: 0; opacity: 0.1; transform: none;
