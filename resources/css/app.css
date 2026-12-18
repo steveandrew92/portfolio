@@ -334,7 +334,7 @@ main { padding-top: 96px; }
 .contact-x { overflow: hidden; }
 .contact-x__title {
     margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.02em 0.16em;
-    font-size: clamp(92px, 17vw, 270px); line-height: 0.84;
+    font-size: clamp(92px, 17vw, 250px); line-height: 0.84;
 }
 .contact-x__word { display: inline-block; }
 .contact-x__word:last-child { transition-delay: 0.12s; }
